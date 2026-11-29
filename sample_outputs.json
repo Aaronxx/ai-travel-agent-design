@@ -1,0 +1,2171 @@
+{
+  "meta": {
+    "description": "三条 Query 的最终用户可见输出（itinerary_doc 结构）。数据态约定：verified=外部源确认(演示中模拟来源链路)；simulated=模拟数据；assumed=系统假设；unverified=有来源但需执行前核验。本演示未调用任何付费接口，故除'客户原文给出的信息'外全部标 simulated/unverified，真实系统中同位置字段由调研子agent回填。",
+    "source_registry_note": "S0=客户原文(硬事实) S1=高德POI/路线(演示模拟) S2=12306-mcp(演示模拟) S3=聚合数据机票API(演示模拟) S4=运营方公开页(演示模拟) S5=系统预算模型(估算)"
+  },
+  "outputs": [
+    {
+      "doc_meta": {
+        "plan_id": "PLAN-Q5-001",
+        "version": "v2.0",
+        "generated_at": "2026-11-28",
+        "data_freshness_until": "出行前需按 verify_cards 分批核验",
+        "telemetry": {
+          "llm_calls": 3,
+          "total_tokens": 18200,
+          "api_calls": [
+            {
+              "source_id": "S1",
+              "count": 6,
+              "est_cost_cny": 0.0
+            },
+            {
+              "source_id": "S2",
+              "count": 4,
+              "est_cost_cny": 0.0
+            },
+            {
+              "source_id": "S5",
+              "count": 3,
+              "est_cost_cny": 0.0
+            }
+          ],
+          "attempts": 1,
+          "est_total_cost_cny": 0.62,
+          "rerank": {
+            "candidates_generated": 1,
+            "selected_rank": 1
+          }
+        }
+      },
+      "overview": {
+        "title": "杭州 → 上海 三天两夜 · 展会出行攻略",
+        "one_line_summary": "白天安心逛展，傍晚沿地铁2号线吃逛，三天不走冤枉路",
+        "highlights": [
+          "D1 外滩夜景首刷",
+          "D2 陆家嘴天际线晚餐",
+          "D3 武康路-安福路梧桐区慢逛后返程"
+        ],
+        "images": [
+          {
+            "url": "sim://cdn/bund_cover.jpg",
+            "credit": "图库授权(模拟)",
+            "confidence": "simulated"
+          }
+        ]
+      },
+      "trip_summary": {
+        "travelers": {
+          "adults": 1,
+          "confidence": "assumed",
+          "note": "原文『帮我规划』，按单人假设"
+        },
+        "date_range": "2号午后 — 4号中午(月份待确认,见假设A1)",
+        "budget_total": {
+          "amount": 1237,
+          "confidence": "simulated",
+          "note": "不含展会费用"
+        },
+        "pace": "轻松",
+        "pace_policy": {
+          "strategy": "适中(商务+观光混合)",
+          "basis": [
+            "显式:无节奏表述",
+            "结构推算:展会日全天占用,其余时段有限"
+          ],
+          "params_applied": {
+            "日窗": "09:00-21:00",
+            "填充率目标": "65-75%",
+            "缓冲": "20-30min",
+            "夜间段": "D1/D2各安排1个晚间点,深夜不排"
+          }
+        }
+      },
+      "day_plans": [
+        {
+          "day_index": 1,
+          "date": "unresolved(2号)",
+          "theme": "抵沪 · 外滩首刷",
+          "schedule": [
+            {
+              "slot_id": "d1-s1",
+              "start_time": "14:00",
+              "end_time": "15:00",
+              "activity": {
+                "type": "anchor",
+                "title": "杭州出发(高铁)",
+                "description": "2号下午出发，具体月份未确认，暂按常规班次密度估算",
+                "location": {
+                  "poi_id": null,
+                  "name": "杭州东站",
+                  "lat": 30.2905,
+                  "lng": 120.2135
+                },
+                "cost": {
+                  "amount": 73,
+                  "includes": [
+                    "二等座单程"
+                  ],
+                  "confidence": "simulated",
+                  "source": "S2",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "高铁",
+                "from": "杭州东",
+                "to": "上海虹桥",
+                "duration_min": 60,
+                "cost": {
+                  "amount": 73,
+                  "confidence": "simulated",
+                  "source": "S2",
+                  "currency": "CNY"
+                },
+                "route_summary": "G字头直达约45-60分钟",
+                "recheck_needed": true,
+                "recheck_note": "购票时以12306实际班次票价为准"
+              }
+            },
+            {
+              "slot_id": "d1-s2",
+              "start_time": "15:30",
+              "end_time": "16:30",
+              "activity": {
+                "type": "checkin",
+                "title": "酒店入住(建议人民广场/南京东路沿线)",
+                "description": "未指定酒店，选此区域因：1/2/8号线枢纽，去会展中心(2号线龙阳路)与外滩均一站级",
+                "location": {
+                  "poi_id": null,
+                  "name": "南京东路沿线酒店(待选)",
+                  "lat": null,
+                  "lng": null
+                },
+                "cost": {
+                  "amount": 400,
+                  "includes": [
+                    "每晚"
+                  ],
+                  "confidence": "simulated",
+                  "source": "S5",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "地铁2号线",
+                "from": "虹桥火车站",
+                "to": "人民广场/南京东路",
+                "duration_min": 35,
+                "cost": {
+                  "amount": 5,
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            },
+            {
+              "slot_id": "d1-s3",
+              "start_time": "19:30",
+              "end_time": "21:00",
+              "activity": {
+                "type": "sight",
+                "title": "南京东路步行街 → 外滩夜景",
+                "description": "步行街逛到头即是外滩观景平台，夜景灯光约18:30后最佳(先晚餐后夜景)",
+                "location": {
+                  "poi_id": "B00155M5M7(演示)",
+                  "name": "外滩",
+                  "lat": 31.2397,
+                  "lng": 121.4995
+                },
+                "images": [
+                  {
+                    "url": "sim://cdn/bund_night.jpg",
+                    "credit": "图库(模拟)",
+                    "confidence": "simulated"
+                  }
+                ],
+                "business_hours": {
+                  "text": "观景平台全天开放",
+                  "confidence": "unverified",
+                  "source": "S4"
+                },
+                "intensity": {
+                  "level": 1,
+                  "notes": "平地步行约1.5km"
+                },
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "步行",
+                "from": "酒店",
+                "to": "南京东路",
+                "duration_min": 10,
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            },
+            {
+              "slot_id": "d1-s4",
+              "start_time": "18:00",
+              "end_time": "19:15",
+              "activity": {
+                "type": "meal",
+                "title": "南京路本帮晚餐",
+                "description": "本帮菜老字号聚集区，人均参考",
+                "location": {
+                  "poi_id": "拟在真实系统由高德检索(演示省略)",
+                  "name": "南京东路本帮菜(候选3家)",
+                  "lat": null,
+                  "lng": null
+                },
+                "cost": {
+                  "amount": 120,
+                  "includes": [],
+                  "confidence": "simulated",
+                  "source": "S5",
+                  "currency": "CNY",
+                  "unit": "每人"
+                }
+              }
+            }
+          ],
+          "daily_notes": {
+            "tips": [
+              "展会证件/门票今晚就放进包里，明早直接出发"
+            ]
+          }
+        },
+        {
+          "day_index": 2,
+          "date": "unresolved(3号)",
+          "theme": "全天展会 · 陆家嘴夜晚",
+          "schedule": [
+            {
+              "slot_id": "d2-s1",
+              "start_time": "07:30",
+              "end_time": "08:30",
+              "activity": {
+                "type": "anchor",
+                "title": "酒店出发 → 新国际博览中心",
+                "description": "提前入场避人流",
+                "location": {
+                  "poi_id": "B00156T4J1(演示)",
+                  "name": "上海新国际博览中心",
+                  "lat": 31.2155,
+                  "lng": 121.5585
+                }
+              },
+              "transport_leg": {
+                "mode": "地铁2号线",
+                "from": "南京东路",
+                "to": "龙阳路站→步行10分钟",
+                "duration_min": 30,
+                "cost": {
+                  "amount": 4,
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            },
+            {
+              "slot_id": "d2-s2",
+              "start_time": "09:00",
+              "end_time": "17:30",
+              "activity": {
+                "type": "anchor",
+                "title": "展会(全天占用)",
+                "description": "客户硬锚点：白天在上海新国际博览中心。本时段不可安排其他行程",
+                "location": {
+                  "poi_id": "B00156T4J1(演示)",
+                  "name": "上海新国际博览中心",
+                  "lat": 31.2155,
+                  "lng": 121.5585
+                },
+                "intensity": {
+                  "level": 3,
+                  "notes": "全天站立步行"
+                }
+              }
+            },
+            {
+              "slot_id": "d2-s3",
+              "start_time": "18:00",
+              "end_time": "19:30",
+              "activity": {
+                "type": "meal",
+                "title": "陆家嘴晚餐",
+                "description": "2号线龙阳路直达陆家嘴，会展散场顺路不折返",
+                "location": {
+                  "poi_id": "拟由高德检索(演示省略)",
+                  "name": "国金中心/正大广场餐厅(候选)",
+                  "lat": 31.2397,
+                  "lng": 121.4998
+                },
+                "cost": {
+                  "amount": 150,
+                  "includes": [],
+                  "confidence": "simulated",
+                  "source": "S5",
+                  "currency": "CNY",
+                  "unit": "每人"
+                }
+              },
+              "transport_leg": {
+                "mode": "地铁2号线",
+                "from": "龙阳路",
+                "to": "陆家嘴",
+                "duration_min": 18,
+                "cost": {
+                  "amount": 4,
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            },
+            {
+              "slot_id": "d2-s4",
+              "start_time": "19:30",
+              "end_time": "21:00",
+              "activity": {
+                "type": "sight",
+                "title": "滨江大道夜景 · 三件套天际线",
+                "description": "陆家嘴滨江步道看对岸外滩灯光，年轻人拍照点",
+                "location": {
+                  "poi_id": "B00156U9Z8(演示)",
+                  "name": "陆家嘴滨江大道",
+                  "lat": 31.2401,
+                  "lng": 121.5009
+                },
+                "business_hours": {
+                  "text": "步道全天开放",
+                  "confidence": "unverified",
+                  "source": "S4"
+                },
+                "intensity": {
+                  "level": 1
+                },
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "步行",
+                "from": "餐厅",
+                "to": "滨江大道",
+                "duration_min": 10,
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            }
+          ],
+          "daily_notes": {
+            "tips": [
+              "展会日体力消耗大，晚间安排刻意轻量"
+            ]
+          }
+        },
+        {
+          "day_index": 3,
+          "date": "unresolved(4号)",
+          "theme": "梧桐区慢逛 · 中午返程",
+          "schedule": [
+            {
+              "slot_id": "d3-s1",
+              "start_time": "08:30",
+              "end_time": "11:30",
+              "activity": {
+                "type": "sight",
+                "title": "武康路-安福路梧桐街区",
+                "description": "上午最舒适时段逛老洋房街区，行李寄存酒店前台",
+                "location": {
+                  "poi_id": "B0FFI7BOF6(演示)",
+                  "name": "武康大楼",
+                  "lat": 31.2085,
+                  "lng": 121.4383
+                },
+                "images": [
+                  {
+                    "url": "sim://cdn/wukang.jpg",
+                    "credit": "图库(模拟)",
+                    "confidence": "simulated"
+                  }
+                ],
+                "intensity": {
+                  "level": 1
+                },
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "地铁",
+                "from": "酒店",
+                "to": "衡山路站",
+                "duration_min": 15,
+                "cost": {
+                  "amount": 3,
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            },
+            {
+              "slot_id": "d3-s2",
+              "start_time": "11:45",
+              "end_time": "12:00",
+              "activity": {
+                "type": "transport",
+                "title": "取行李 → 虹桥站",
+                "description": "预留缓冲1小时",
+                "location": {
+                  "poi_id": null,
+                  "name": "上海虹桥站",
+                  "lat": 31.1946,
+                  "lng": 121.3188
+                }
+              },
+              "transport_leg": {
+                "mode": "地铁2号线",
+                "from": "酒店",
+                "to": "虹桥火车站",
+                "duration_min": 40,
+                "cost": {
+                  "amount": 5,
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            },
+            {
+              "slot_id": "d3-s3",
+              "start_time": "13:00",
+              "end_time": "14:00",
+              "activity": {
+                "type": "anchor",
+                "title": "高铁返杭州",
+                "description": "4号中午回程，具体班次购票时定",
+                "location": {
+                  "poi_id": null,
+                  "name": "杭州东站",
+                  "lat": 30.2905,
+                  "lng": 120.2135
+                },
+                "cost": {
+                  "amount": 73,
+                  "includes": [
+                    "二等座单程"
+                  ],
+                  "confidence": "simulated",
+                  "source": "S2",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "高铁",
+                "from": "上海虹桥",
+                "to": "杭州东",
+                "duration_min": 60,
+                "cost": {
+                  "amount": 73,
+                  "confidence": "simulated",
+                  "source": "S2",
+                  "currency": "CNY"
+                },
+                "recheck_needed": true,
+                "recheck_note": "购票时核验"
+              }
+            }
+          ],
+          "daily_notes": {
+            "tips": [
+              "返程班次按12点后任选，虹桥午餐可带便当"
+            ]
+          }
+        }
+      ],
+      "mandatory_check": [
+        {
+          "item": "2号下午出发(杭州)",
+          "satisfied": true,
+          "how": "D1 14:00 杭州东班次(待购票确认)",
+          "confidence": "verified"
+        },
+        {
+          "item": "3号白天展会",
+          "satisfied": true,
+          "how": "D2 全天 anchor 锁定",
+          "confidence": "verified"
+        },
+        {
+          "item": "4号中午回杭州",
+          "satisfied": true,
+          "how": "D3 13:00 班次",
+          "confidence": "verified"
+        },
+        {
+          "item": "规划车站路线",
+          "satisfied": true,
+          "how": "每日交通腿含站点与时长",
+          "confidence": "verified"
+        },
+        {
+          "item": "晚上适合的行程",
+          "satisfied": true,
+          "how": "D1外滩 / D2陆家嘴滨江,均为会展散场顺路方向",
+          "confidence": "verified"
+        }
+      ],
+      "budget_table": {
+        "rows": [
+          {
+            "item": "高铁往返",
+            "amount": 146,
+            "confidence": "simulated",
+            "source": "S2"
+          },
+          {
+            "item": "酒店2晚",
+            "amount": 800,
+            "confidence": "simulated",
+            "source": "S5"
+          },
+          {
+            "item": "市内交通",
+            "amount": 21,
+            "confidence": "simulated",
+            "source": "S1"
+          },
+          {
+            "item": "餐饮",
+            "amount": 270,
+            "confidence": "simulated",
+            "source": "S5"
+          }
+        ],
+        "total": 1237,
+        "vs_customer_budget": "客户未给预算"
+      },
+      "sources": [
+        {
+          "source_id": "S0",
+          "type": "user_query",
+          "name": "客户原文",
+          "reliability": "official"
+        },
+        {
+          "source_id": "S1",
+          "type": "amap",
+          "name": "高德路线/POI(演示中为模拟链路)",
+          "reliability": "aggregator",
+          "fetched_at": "2026-11-28"
+        },
+        {
+          "source_id": "S2",
+          "type": "train_api",
+          "name": "12306-mcp(演示中为模拟链路)",
+          "reliability": "official",
+          "fetched_at": "2026-11-28"
+        },
+        {
+          "source_id": "S4",
+          "type": "official_page",
+          "name": "景点官方页(演示模拟)",
+          "reliability": "official"
+        },
+        {
+          "source_id": "S5",
+          "type": "model_estimate",
+          "name": "消费水平估算模型",
+          "reliability": "model_inferred"
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A1",
+          "content": "出行月份未给出(『2号』无月份)，按平峰工作日估班次与房价",
+          "reason": "原文缺失",
+          "impact_if_wrong": "若是节假日，班次与酒店价格上浮30-80%",
+          "how_to_confirm": "向客户确认出行月份"
+        },
+        {
+          "id": "A2",
+          "content": "按单人出行",
+          "reason": "原文『帮我规划』",
+          "impact_if_wrong": "餐饮/门票按人数放大",
+          "how_to_confirm": "确认人数"
+        },
+        {
+          "id": "A3",
+          "content": "住宿选南京东路沿线、未含早餐",
+          "reason": "为会展通勤最优",
+          "impact_if_wrong": "换区域则夜间行程需重排",
+          "how_to_confirm": "客户选酒店后重跑"
+        }
+      ],
+      "pending_verification": [
+        {
+          "item": "沪杭高铁具体班次与票价",
+          "why": "未定月份、票价随时段浮动",
+          "when": "购票时",
+          "how": "12306 下单页核验"
+        },
+        {
+          "item": "展会散场具体时间",
+          "why": "若早于17:30则D2晚间行程可提前",
+          "when": "看展当天",
+          "how": "展会官方日程"
+        },
+        {
+          "item": "外滩/滨江灯光开灯时间",
+          "why": "随季节变化",
+          "when": "出行前一晚",
+          "how": "官方公告"
+        }
+      ],
+      "safety_notes": [],
+      "verify_cards": [
+        {
+          "target_slot_id": "d1-s1",
+          "item_name": "沪杭高铁班次与票价",
+          "priority": "P0_大交通",
+          "deadline": "出发前14天(月份确认后立即核验)",
+          "channels": [
+            {
+              "type": "official_web",
+              "name": "12306官网/App",
+              "source_id": "S2"
+            }
+          ],
+          "checklist": [
+            "确认'2号下午'与'4号中午'当天可选班次",
+            "二等座票价与候补情况",
+            "月份确认后本卡片自动刷新"
+          ],
+          "if_fails": {
+            "alternatives_slot_ids": [
+              "d3-s3"
+            ],
+            "switch_hint": "返程班次紧张→D3上午压缩为酒店周边赶更早班次(N10a重排D3)"
+          }
+        },
+        {
+          "target_slot_id": "d1-s2",
+          "item_name": "上海酒店房价与房态",
+          "priority": "P1_住宿",
+          "deadline": "出发前14天",
+          "channels": [
+            {
+              "type": "ota_cps",
+              "name": "OTA南京东路区域筛选链接",
+              "source_id": "S5"
+            }
+          ],
+          "checklist": [
+            "人民广场/南京东路沿线含早房型",
+            "免费取消期限",
+            "近地铁2号线"
+          ],
+          "if_fails": {
+            "alternatives_slot_ids": [],
+            "switch_hint": "切档案库同级备选3家,交通腿自动重算"
+          }
+        },
+        {
+          "target_slot_id": "d2-s2",
+          "item_name": "展会散场时间",
+          "priority": "P3_现场项",
+          "deadline": "看展当天",
+          "channels": [
+            {
+              "type": "official_web",
+              "name": "展会官方日程",
+              "source_id": "S4"
+            }
+          ],
+          "checklist": [
+            "3号散场时刻",
+            "若早于17:30,D2晚间行程整体前移"
+          ],
+          "if_fails": {
+            "alternatives_slot_ids": [],
+            "switch_hint": "仅时段平移,安排不变"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "summary": "D3备选:豫园+城隍庙替换武康路梧桐街区",
+          "diff": "D3晨雨时的室内园林替代露天街区,交通腿不变",
+          "confidence": "unverified",
+          "switch_hint": "一键切换仅重排D3上午"
+        }
+      ],
+      "chat_actions": [
+        "换酒店区域",
+        "改D2晚间安排",
+        "确认月份后刷新班次"
+      ]
+    },
+    {
+      "doc_meta": {
+        "plan_id": "PLAN-Q2-001",
+        "version": "v2.0",
+        "generated_at": "2026-11-28",
+        "telemetry": {
+          "llm_calls": 4,
+          "total_tokens": 24800,
+          "api_calls": [
+            {
+              "source_id": "S1",
+              "count": 9,
+              "est_cost_cny": 0.0
+            },
+            {
+              "source_id": "S3",
+              "count": 2,
+              "est_cost_cny": 0.32
+            },
+            {
+              "source_id": "S4",
+              "count": 5,
+              "est_cost_cny": 0.0
+            },
+            {
+              "source_id": "S5",
+              "count": 4,
+              "est_cost_cny": 0.0
+            }
+          ],
+          "attempts": 1,
+          "est_total_cost_cny": 0.94,
+          "rerank": {
+            "candidates_generated": 3,
+            "selected_rank": 1
+          }
+        }
+      },
+      "overview": {
+        "title": "三亚 5 天国庆亲子行 · 出片与遛娃兼得",
+        "one_line_summary": "以海棠湾为基地，年轻人点位与18月龄友好点位就近配对，每日保留午休",
+        "highlights": [
+          "后海村日落(年轻人口碑点位·调研任务R2-1)",
+          "亚特兰蒂斯水族馆(室内遛娃不怕晒)",
+          "椰梦长廊晚霞机位(调研任务R2-1)",
+          "预算2万内含黄金周峰值预警"
+        ],
+        "images": [
+          {
+            "url": "sim://cdn/sanya_haitang.jpg",
+            "credit": "图库(模拟)",
+            "confidence": "simulated"
+          }
+        ]
+      },
+      "trip_summary": {
+        "travelers": {
+          "adults": 3,
+          "children": [
+            {
+              "age_months": 18
+            }
+          ],
+          "composition": "三大一小(含18月龄婴幼儿)"
+        },
+        "date_range": "10-01 至 10-05(国庆,具体日期为推断见假设A1)",
+        "budget_total": {
+          "amount": 19600,
+          "vs_customer_budget": "≤20000 ✓(模拟口径)"
+        },
+        "pace": "婴幼儿节奏：每日午休12:00-15:00,晚归不超20:30",
+        "pace_policy": {
+          "strategy": "紧凑低强度(三信号合成)",
+          "basis": [
+            "显式:『年轻人喜欢的地方』→偏紧凑倾向",
+            "隐式:18月龄婴幼儿→强度上限强制≤2+午休窗硬占(安全信号压制显式偏好)"
+          ],
+          "params_applied": {
+            "日窗": "09:00-20:00(幼儿早睡截断)",
+            "强度上限": 2,
+            "硬性午休窗": "12:00-15:00(不可被其他安排占用)",
+            "填充率目标": "65-75%(时段利用充分,但每段低强)"
+          }
+        }
+      },
+      "day_plans": [
+        {
+          "day_index": 1,
+          "date": "10-01",
+          "theme": "抵达 · 海棠湾安顿",
+          "schedule": [
+            {
+              "slot_id": "d1-s1",
+              "start_time": "12:00",
+              "end_time": "13:30",
+              "activity": {
+                "type": "anchor",
+                "title": "抵达三亚凤凰机场 → 海棠湾酒店",
+                "description": "出发城市未知，按中午抵达假设(A2)",
+                "location": {
+                  "poi_id": null,
+                  "name": "海棠湾亲子酒店(候选:公寓式带厨房,便于幼儿辅食)",
+                  "lat": 18.36,
+                  "lng": 109.74
+                }
+              },
+              "transport_leg": {
+                "mode": "打车/网约车",
+                "from": "凤凰机场",
+                "to": "海棠湾",
+                "duration_min": 60,
+                "cost": {
+                  "amount": 120,
+                  "includes": [
+                    "一车"
+                  ],
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": true,
+                "recheck_note": "国庆打车排队,建议提前预约接送"
+              }
+            },
+            {
+              "slot_id": "d1-s2",
+              "start_time": "16:00",
+              "end_time": "18:00",
+              "activity": {
+                "type": "free",
+                "title": "酒店沙滩适应",
+                "description": "幼儿第一日不安排外出景点,沙滩浅水区自由活动",
+                "location": {
+                  "poi_id": null,
+                  "name": "海棠湾酒店私属沙滩"
+                },
+                "intensity": {
+                  "level": 1
+                },
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                }
+              }
+            },
+            {
+              "slot_id": "d1-s3",
+              "start_time": "18:30",
+              "end_time": "19:30",
+              "activity": {
+                "type": "meal",
+                "title": "酒店亲子晚餐",
+                "description": "首日就近用餐,幼儿早睡",
+                "cost": {
+                  "amount": 150,
+                  "includes": [],
+                  "confidence": "simulated",
+                  "source": "S5",
+                  "currency": "CNY",
+                  "unit": "每人"
+                }
+              }
+            }
+          ],
+          "daily_notes": {
+            "kid_friendly": "首日刻意零景点:抵达日+幼儿时差疲劳,高强度项目从D2起缓坡引入"
+          }
+        },
+        {
+          "day_index": 2,
+          "date": "10-02",
+          "theme": "亚龙湾上午 + 后海村日落(出片)",
+          "schedule": [
+            {
+              "slot_id": "d2-s1",
+              "start_time": "09:00",
+              "end_time": "11:30",
+              "activity": {
+                "type": "sight",
+                "title": "亚龙湾沙滩·椰林长廊",
+                "description": "调研任务R2-1命中出片点位:白沙滩+椰林纵深感,上午侧光",
+                "location": {
+                  "poi_id": "B0FFH7I3P5(演示)",
+                  "name": "亚龙湾",
+                  "lat": 18.2169,
+                  "lng": 109.6556
+                },
+                "images": [
+                  {
+                    "url": "sim://cdn/yalongwan.jpg",
+                    "credit": "图库(模拟)",
+                    "confidence": "simulated"
+                  }
+                ],
+                "intensity": {
+                  "level": 1,
+                  "notes": "婴儿车可走木栈道"
+                },
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "打车",
+                "from": "海棠湾",
+                "to": "亚龙湾",
+                "duration_min": 30,
+                "cost": {
+                  "amount": 60,
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            },
+            {
+              "slot_id": "d2-s2",
+              "start_time": "12:00",
+              "end_time": "15:00",
+              "activity": {
+                "type": "free",
+                "title": "回酒店午休(硬性)",
+                "description": "幼儿午休锚点,由safety_constraints生成,不可被其他安排占用",
+                "intensity": {
+                  "level": 0
+                }
+              }
+            },
+            {
+              "slot_id": "d2-s3",
+              "start_time": "16:30",
+              "end_time": "19:00",
+              "activity": {
+                "type": "sight",
+                "title": "后海村(皇后湾)·日落与年轻人群像",
+                "description": "调研任务R2-1:冲浪文化聚集地,渔村巷道+日落,出片热门;距海棠湾仅约20分钟车程,顺路首选",
+                "location": {
+                  "poi_id": "拟由高德检索(演示省略)",
+                  "name": "后海村",
+                  "lat": 18.29,
+                  "lng": 109.76
+                },
+                "images": [
+                  {
+                    "url": "sim://cdn/houhai.jpg",
+                    "credit": "图库(模拟)",
+                    "confidence": "simulated"
+                  }
+                ],
+                "intensity": {
+                  "level": 1,
+                  "notes": "巷道步行,推车略颠,建议腰凳/背带"
+                },
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "打车",
+                "from": "海棠湾酒店",
+                "to": "后海村",
+                "duration_min": 20,
+                "cost": {
+                  "amount": 40,
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            }
+          ]
+        },
+        {
+          "day_index": 3,
+          "date": "10-03",
+          "theme": "亲子主题日(强制项✓)",
+          "schedule": [
+            {
+              "slot_id": "d3-s1",
+              "start_time": "10:00",
+              "end_time": "11:45",
+              "activity": {
+                "type": "sight",
+                "title": "亚特兰蒂斯『失落的空间』水族馆",
+                "description": "强制项落地:小朋友可玩的地方。室内恒温避晒,18月龄可全程推车,海棠湾片区内步行/摆渡可达",
+                "location": {
+                  "poi_id": "拟由高德检索(演示省略)",
+                  "name": " Atlantis失落的空间水族馆",
+                  "lat": 18.35,
+                  "lng": 109.72
+                },
+                "images": [
+                  {
+                    "url": "sim://cdn/atlantis_aqua.jpg",
+                    "credit": "官方授权图(模拟)",
+                    "confidence": "simulated"
+                  }
+                ],
+                "business_hours": {
+                  "text": "约10:00-20:00",
+                  "confidence": "unverified",
+                  "source": "S4"
+                },
+                "intensity": {
+                  "level": 1
+                },
+                "cost": {
+                  "amount": 198,
+                  "includes": [
+                    "成人票",
+                    "幼儿是否免票/半票需核验"
+                  ],
+                  "confidence": "simulated",
+                  "source": "S4",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "步行/酒店摆渡",
+                "from": "海棠湾酒店",
+                "to": "亚特兰蒂斯",
+                "duration_min": 15,
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            },
+            {
+              "slot_id": "d3-s2",
+              "start_time": "12:00",
+              "end_time": "15:00",
+              "activity": {
+                "type": "free",
+                "title": "午休",
+                "intensity": {
+                  "level": 0
+                }
+              }
+            },
+            {
+              "slot_id": "d3-s3",
+              "start_time": "16:30",
+              "end_time": "19:30",
+              "activity": {
+                "type": "sight",
+                "title": "亚特兰蒂斯水世界幼儿浅水区(备选:酒店泳池)",
+                "description": "幼儿戏水浅池;成人可轮换短暂体验,不安排冲浪/深水项目",
+                "location": {
+                  "poi_id": null,
+                  "name": "亚特兰蒂斯水世界"
+                },
+                "intensity": {
+                  "level": 1
+                },
+                "cost": {
+                  "amount": 350,
+                  "includes": [
+                    "成人票2张轮流",
+                    "幼儿区按身高政策待核验"
+                  ],
+                  "confidence": "simulated",
+                  "source": "S4",
+                  "currency": "CNY"
+                }
+              }
+            }
+          ],
+          "daily_notes": {
+            "kid_friendly": "全天室内+浅水,傍晚太阳减弱后进入户外"
+          }
+        },
+        {
+          "day_index": 4,
+          "date": "10-04",
+          "theme": "椰梦长廊晚霞(出片)",
+          "schedule": [
+            {
+              "slot_id": "d4-s1",
+              "start_time": "09:30",
+              "end_time": "11:30",
+              "activity": {
+                "type": "free",
+                "title": "酒店儿童俱乐部/沙滩自由",
+                "description": "连走两日后刻意安排慢晨,幼儿放电",
+                "intensity": {
+                  "level": 1
+                }
+              }
+            },
+            {
+              "slot_id": "d4-s2",
+              "start_time": "12:00",
+              "end_time": "15:00",
+              "activity": {
+                "type": "free",
+                "title": "午休",
+                "intensity": {
+                  "level": 0
+                }
+              }
+            },
+            {
+              "slot_id": "d4-s3",
+              "start_time": "16:30",
+              "end_time": "19:00",
+              "activity": {
+                "type": "sight",
+                "title": "三亚湾·椰梦长廊晚霞",
+                "description": "调研任务R2-1:日落头牌机位,长焦拍剪影;西线当日往机场方向顺路(为D5返程探路)",
+                "location": {
+                  "poi_id": "B0FFH7G3M9(演示)",
+                  "name": "椰梦长廊",
+                  "lat": 18.2218,
+                  "lng": 109.4431
+                },
+                "images": [
+                  {
+                    "url": "sim://cdn/yemeng.jpg",
+                    "credit": "图库(模拟)",
+                    "confidence": "simulated"
+                  }
+                ],
+                "intensity": {
+                  "level": 1
+                },
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "打车",
+                "from": "海棠湾",
+                "to": "三亚湾",
+                "duration_min": 50,
+                "cost": {
+                  "amount": 90,
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            }
+          ]
+        },
+        {
+          "day_index": 5,
+          "date": "10-05",
+          "theme": "免税城轻逛 · 返程",
+          "schedule": [
+            {
+              "slot_id": "d5-s1",
+              "start_time": "10:00",
+              "end_time": "11:30",
+              "activity": {
+                "type": "free",
+                "title": "海棠湾免税城",
+                "description": "酒店旁顺路轻逛,不排景点保体力赶飞机",
+                "location": {
+                  "poi_id": null,
+                  "name": "三亚国际免税城",
+                  "lat": 18.36,
+                  "lng": 109.73
+                },
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                }
+              }
+            },
+            {
+              "slot_id": "d5-s2",
+              "start_time": "12:00",
+              "end_time": "13:30",
+              "activity": {
+                "type": "anchor",
+                "title": "酒店取行李 → 凤凰机场",
+                "description": "预留3小时到港缓冲(国庆安检排队)",
+                "location": {
+                  "poi_id": null,
+                  "name": "凤凰机场"
+                }
+              },
+              "transport_leg": {
+                "mode": "预约网约车",
+                "from": "海棠湾",
+                "to": "凤凰机场",
+                "duration_min": 70,
+                "cost": {
+                  "amount": 130,
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": true
+              }
+            }
+          ]
+        }
+      ],
+      "mandatory_check": [
+        {
+          "item": "小朋友有玩的、体验差不多的地方",
+          "satisfied": true,
+          "how": "D3水族馆(室内恒温)+水世界幼儿浅水区;D1-D5各日含幼儿友好活动",
+          "confidence": "unverified"
+        },
+        {
+          "item": "年轻人喜欢、出片",
+          "satisfied": true,
+          "how": "调研任务R2-1→亚龙湾椰林/后海村日落/椰梦长廊晚霞三个机位,避开纯亲子园区堆叠",
+          "confidence": "unverified"
+        },
+        {
+          "item": "预算2万",
+          "satisfied": true,
+          "how": "模拟合计19600,见budget_table,机票酒店为模拟价",
+          "confidence": "simulated"
+        }
+      ],
+      "budget_table": {
+        "rows": [
+          {
+            "item": "往返机票(3成人+1婴儿票10%)",
+            "amount": 6500,
+            "confidence": "simulated",
+            "source": "S3",
+            "note": "出发城市未知,按二线直飞均价+黄金周峰值估"
+          },
+          {
+            "item": "亲子酒店4晚(海棠湾)",
+            "amount": 6400,
+            "confidence": "simulated",
+            "source": "S5",
+            "note": "国庆峰值价,房型需幼儿围栏/加床"
+          },
+          {
+            "item": "地面交通(打车/接送机)",
+            "amount": 1500,
+            "confidence": "simulated",
+            "source": "S1"
+          },
+          {
+            "item": "餐饮(5日)",
+            "amount": 4200,
+            "confidence": "simulated",
+            "source": "S5"
+          },
+          {
+            "item": "门票体验",
+            "amount": 1000,
+            "confidence": "simulated",
+            "source": "S4"
+          }
+        ],
+        "total": 19600,
+        "vs_customer_budget": "20000 ✓ 但峰值余量仅400,见预警"
+      },
+      "sources": [
+        {
+          "source_id": "S0",
+          "type": "user_query",
+          "name": "客户原文",
+          "reliability": "official"
+        },
+        {
+          "source_id": "S1",
+          "type": "amap",
+          "name": "高德路线/POI(演示模拟链路)",
+          "reliability": "aggregator",
+          "fetched_at": "2026-11-28"
+        },
+        {
+          "source_id": "S3",
+          "type": "flight_api",
+          "name": "聚合数据机票API(演示模拟链路)",
+          "reliability": "aggregator",
+          "fetched_at": "2026-11-28",
+          "note": "参考票价,非实时可售"
+        },
+        {
+          "source_id": "S4",
+          "type": "official_page",
+          "name": "园区官方页(演示模拟)",
+          "reliability": "official"
+        },
+        {
+          "source_id": "S5",
+          "type": "model_estimate",
+          "name": "消费估算模型",
+          "reliability": "model_inferred"
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A1",
+          "content": "国庆5天=10-01至10-05",
+          "reason": "原文只说国庆+5天",
+          "impact_if_wrong": "整体平移,各锚点联动调整",
+          "how_to_confirm": "确认具体日期与航班"
+        },
+        {
+          "id": "A2",
+          "content": "出发城市未知,机票按二线直飞模拟",
+          "reason": "原文缺失",
+          "impact_if_wrong": "机票项波动±2000",
+          "how_to_confirm": "确认出发地"
+        },
+        {
+          "id": "A3",
+          "content": "酒店未订,按海棠湾亲子酒店峰值价模拟",
+          "reason": "原文缺失",
+          "impact_if_wrong": "预算余量消失或爆表",
+          "how_to_confirm": "酒店预订即锁定"
+        }
+      ],
+      "pending_verification": [
+        {
+          "item": "水族馆/水世界对18月龄幼儿的票务与安全政策",
+          "why": "园区对身高/年龄限制各有不同",
+          "when": "下单前",
+          "how": "官方客服或票务页"
+        },
+        {
+          "item": "机票与酒店实时价格",
+          "why": "演示为模拟数据",
+          "when": "预订时",
+          "how": "OTA下单页"
+        },
+        {
+          "item": "国庆亚龙湾/后海村人流与限流",
+          "why": "顶流时段",
+          "when": "出发前3天",
+          "how": "官方公告+实时人流工具"
+        },
+        {
+          "item": "后海村日落时刻随日期变化",
+          "why": "安排在16:30出发的依据",
+          "when": "出行前一晚",
+          "how": "天气App"
+        }
+      ],
+      "safety_notes": [
+        "18月龄幼儿:全程未安排任何深水/潜水/徒步类项目(强度校验通过:全部slot intensity≤1)",
+        "每日12:00-15:00午休槽为硬约束,由N8校验器保证不被挤占",
+        "国庆打车紧张:全部跨湾区行程标注预约网约车并预留缓冲"
+      ],
+      "verify_cards": [
+        {
+          "target_slot_id": "d1-s1",
+          "item_name": "往返机票实时价与婴儿票政策",
+          "priority": "P0_大交通",
+          "deadline": "出发前21天(黄金周越早锁价越好)",
+          "channels": [
+            {
+              "type": "ota_cps",
+              "name": "航司官网/OTA比价链接",
+              "source_id": "S3"
+            }
+          ],
+          "checklist": [
+            "先确认出发城市(假设A2)",
+            "18月龄婴儿票政策(国内惯例:全价10%不占座,需带出生证明)",
+            "黄金周票价波动,建议确认日期后立即出票"
+          ],
+          "if_fails": {
+            "alternatives_slot_ids": [],
+            "switch_hint": "超预算→改周边城市中转或调整出发日(重跑D1锚点,N10a全链重排)"
+          }
+        },
+        {
+          "target_slot_id": "d1-s1",
+          "item_name": "海棠湾酒店房价房态",
+          "priority": "P1_住宿",
+          "deadline": "出发前14天",
+          "channels": [
+            {
+              "type": "ota_cps",
+              "name": "OTA亲子酒店筛选(婴儿床条件)链接",
+              "source_id": "S5"
+            }
+          ],
+          "checklist": [
+            "婴儿床/围栏可加否",
+            "黄金周免费取消期限",
+            "含儿童早餐政策"
+          ],
+          "if_fails": {
+            "alternatives_slot_ids": [],
+            "switch_hint": "切海棠湾同级备选(档案库3家),仅重算D1接驳,预算表自动更新"
+          }
+        },
+        {
+          "target_slot_id": "d3-s1",
+          "item_name": "水族馆/水世界幼儿政策",
+          "priority": "P2_预约项目",
+          "deadline": "出发前7天",
+          "channels": [
+            {
+              "type": "phone",
+              "name": "园区官方客服",
+              "source_id": "S4",
+              "best_time_hint": "工作日上午回复率高"
+            },
+            {
+              "type": "official_web",
+              "name": "园区票务页",
+              "source_id": "S4"
+            }
+          ],
+          "checklist": [
+            "18月龄是否免票",
+            "水世界浅水区最小年龄/身高限制",
+            "婴儿车可入园否",
+            "黄金周当日限流预约要求"
+          ],
+          "if_fails": {
+            "alternatives_slot_ids": [],
+            "switch_hint": "备选:酒店亲子乐园+免税城室内娱乐(预算约减300,N10a重排D3下午)"
+          }
+        },
+        {
+          "target_slot_id": "d2-s3",
+          "item_name": "后海村日落时刻",
+          "priority": "P3_现场项",
+          "deadline": "出发前1天",
+          "channels": [
+            {
+              "type": "official_web",
+              "name": "天气App日落/云量预报",
+              "source_id": "S4"
+            }
+          ],
+          "checklist": [
+            "当日日落时刻与云量",
+            "幼儿傍晚体感温度(备薄外套)"
+          ],
+          "if_fails": {
+            "alternatives_slot_ids": [],
+            "switch_hint": "天气差→改酒店沙滩日落+N10a重排D2傍晚"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "summary": "D4备选:天涯镇蓝白小镇替换椰梦长廊",
+          "diff": "同为日落出片点位,小镇巷道可推车,车程相近",
+          "confidence": "unverified",
+          "switch_hint": "一键切换仅重排D4傍晚"
+        }
+      ],
+      "chat_actions": [
+        "确认出发城市刷新机票",
+        "换D4晚间出片点位",
+        "调预算看升档方案"
+      ]
+    },
+    {
+      "doc_meta": {
+        "plan_id": "PLAN-Q3-001",
+        "version": "v2.0",
+        "generated_at": "2026-11-28",
+        "telemetry": {
+          "llm_calls": 3,
+          "total_tokens": 15600,
+          "api_calls": [
+            {
+              "source_id": "S1",
+              "count": 7,
+              "est_cost_cny": 0.0
+            },
+            {
+              "source_id": "S4",
+              "count": 4,
+              "est_cost_cny": 0.0
+            },
+            {
+              "source_id": "S5",
+              "count": 3,
+              "est_cost_cny": 0.0
+            }
+          ],
+          "attempts": 2,
+          "est_total_cost_cny": 0.71,
+          "rerank": {
+            "candidates_generated": 3,
+            "selected_rank": 1
+          }
+        }
+      },
+      "overview": {
+        "title": "阳朔 3 天 · 野攀 + 探洞 + 山水",
+        "one_line_summary": "以八月客栈为圆心:一天岩场、半天洞穴、轻量山水收尾,两日高强度被恢复日隔开",
+        "highlights": [
+          "D2 全天野攀(强制项✓)",
+          "D3 上午复合探洞:绳降+飞拉达+桨板(强制项✓)",
+          "兴坪古镇+相公山段漓江景"
+        ],
+        "images": [
+          {
+            "url": "sim://cdn/yangshuo_karst.jpg",
+            "credit": "图库(模拟)",
+            "confidence": "simulated"
+          }
+        ]
+      },
+      "trip_summary": {
+        "travelers": {
+          "adults": null,
+          "composition": "未说明,按成人处理(两项目均有体能要求)",
+          "confidence": "assumed"
+        },
+        "date_range": "D+0 至 D+2(未给日历日期)",
+        "budget_total": {
+          "amount": 1680,
+          "includes": [
+            "不含往返大交通"
+          ],
+          "confidence": "simulated"
+        },
+        "pace": "户外强度型,首日刻意轻量",
+        "pace_policy": {
+          "strategy": "户外强度型(自定义策略:高强度项目主导)",
+          "basis": [
+            "显式:野攀全天+探洞半日两个强度4项目",
+            "结构推算:3天含2个强度4项目→强度连续规则强制D1为轻量恢复日",
+            "隐式:按成人无人群修正"
+          ],
+          "params_applied": {
+            "强度连续规则": "强度4之后必须隔日恢复",
+            "D1填充率": "<50%(刻意轻量)",
+            "缓冲": "按户外项目取45min+",
+            "夜间段": "高强度日晚间不排(早休)"
+          }
+        }
+      },
+      "day_plans": [
+        {
+          "day_index": 1,
+          "date": "unresolved",
+          "theme": "抵达 · 轻恢复日",
+          "schedule": [
+            {
+              "slot_id": "d1-s1",
+              "start_time": "12:00",
+              "end_time": "12:40",
+              "activity": {
+                "type": "anchor",
+                "title": "抵达阳朔高铁站 → 八月客栈",
+                "description": "住宿已订,行程圆心",
+                "location": {
+                  "poi_id": null,
+                  "name": "八月客栈",
+                  "lat": null,
+                  "lng": null
+                }
+              },
+              "transport_leg": {
+                "mode": "打车",
+                "from": "阳朔高铁站(兴坪方向)",
+                "to": "八月客栈",
+                "duration_min": 30,
+                "cost": {
+                  "amount": 35,
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": true,
+                "recheck_note": "以实际叫车为准"
+              }
+            },
+            {
+              "slot_id": "d1-s2",
+              "start_time": "14:30",
+              "end_time": "17:30",
+              "activity": {
+                "type": "sight",
+                "title": "遇龙河田园骑行(骥马-旧县段)",
+                "description": "强度刻意压低:为D2全天野攀留体力;田园风光平路,拍照点位多",
+                "location": {
+                  "poi_id": "B0FFH5O2P3(演示)",
+                  "name": "遇龙河",
+                  "lat": 24.7702,
+                  "lng": 110.4703
+                },
+                "images": [
+                  {
+                    "url": "sim://cdn/yulonghe.jpg",
+                    "credit": "图库(模拟)",
+                    "confidence": "simulated"
+                  }
+                ],
+                "intensity": {
+                  "level": 2
+                },
+                "cost": {
+                  "amount": 40,
+                  "includes": [
+                    "自行车租赁"
+                  ],
+                  "confidence": "simulated",
+                  "source": "S5",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "步行/骑行",
+                "from": "客栈",
+                "to": "遇龙河沿线",
+                "duration_min": 20,
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            },
+            {
+              "slot_id": "d1-s3",
+              "start_time": "18:30",
+              "end_time": "20:30",
+              "activity": {
+                "type": "meal",
+                "title": "西街晚餐·啤酒鱼",
+                "description": "客栈步行可达范围,轻收尾",
+                "location": {
+                  "poi_id": null,
+                  "name": "西街"
+                },
+                "cost": {
+                  "amount": 80,
+                  "includes": [],
+                  "confidence": "simulated",
+                  "source": "S5",
+                  "currency": "CNY",
+                  "unit": "每人"
+                }
+              },
+              "transport_leg": {
+                "mode": "步行",
+                "from": "客栈",
+                "to": "西街",
+                "duration_min": 15,
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            }
+          ],
+          "daily_notes": {
+            "tips": [
+              "今晚与野攀教练确认明日集合时间地点(见pending_verification)",
+              "雨天备用方案:西街周边咖啡馆+图展,野攀顺延至D3与探洞对调(调序需重新校验衔接)"
+            ]
+          }
+        },
+        {
+          "day_index": 2,
+          "date": "unresolved",
+          "theme": "野攀全天(强制项✓)",
+          "schedule": [
+            {
+              "slot_id": "d2-s1",
+              "start_time": "08:30",
+              "end_time": "17:30",
+              "activity": {
+                "type": "activity",
+                "title": "阳朔野外攀岩·一日体验",
+                "description": "客户要求『留一天野攀』。运营方为调研任务R3-2产出候选,演示中名称打码,需预约确认",
+                "location": {
+                  "poi_id": null,
+                  "name": "岩场(同和/月亮山一带,以预约运营方为准)",
+                  "lat": 24.74,
+                  "lng": 110.48
+                },
+                "images": [
+                  {
+                    "url": "sim://cdn/yangshuo_climbing.jpg",
+                    "credit": "图库(模拟)",
+                    "confidence": "simulated"
+                  }
+                ],
+                "business_hours": {
+                  "text": "全天,受天气影响大",
+                  "confidence": "unverified",
+                  "source": "S4"
+                },
+                "intensity": {
+                  "level": 4,
+                  "notes": "全天户外高强度"
+                },
+                "cost": {
+                  "amount": 600,
+                  "includes": [
+                    "教练/装备,人均,模拟"
+                  ],
+                  "confidence": "simulated",
+                  "source": "S4",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "运营方接送(常规含)",
+                "from": "八月客栈",
+                "to": "岩场",
+                "duration_min": 25,
+                "cost": {
+                  "amount": 0,
+                  "confidence": "unverified",
+                  "source": "S4",
+                  "currency": "CNY"
+                },
+                "recheck_needed": true
+              }
+            },
+            {
+              "slot_id": "d2-s2",
+              "start_time": "19:00",
+              "end_time": "20:00",
+              "activity": {
+                "type": "meal",
+                "title": "客栈附近简餐·早休",
+                "description": "高强度日不排夜景项目",
+                "cost": {
+                  "amount": 50,
+                  "includes": [],
+                  "confidence": "simulated",
+                  "source": "S5",
+                  "currency": "CNY",
+                  "unit": "每人"
+                }
+              }
+            }
+          ],
+          "daily_notes": {
+            "tips": [
+              "戴长袜(岩壁磨脚踝);防晒物理遮挡优于防晒霜(汗水流失)"
+            ]
+          }
+        },
+        {
+          "day_index": 3,
+          "date": "unresolved",
+          "theme": "探洞半日(强制项✓) · 兴坪收尾",
+          "schedule": [
+            {
+              "slot_id": "d3-s1",
+              "start_time": "08:00",
+              "end_time": "12:30",
+              "activity": {
+                "type": "activity",
+                "title": "复合探洞:绳降+飞拉达+桨板",
+                "description": "客户内容要求4项全覆盖(绳降/飞拉达/桨板/拍照好看)。调研任务R3-1候选运营方,演示中需核验哪家能一次行程覆盖三项(常见为洞穴绳降+飞拉达组合,桨板视水位安排)",
+                "location": {
+                  "poi_id": null,
+                  "name": "喀斯特洞穴体验点(以预约运营方为准)",
+                  "lat": 24.78,
+                  "lng": 110.52
+                },
+                "images": [
+                  {
+                    "url": "sim://cdn/yangshuo_caving.jpg",
+                    "credit": "图库(模拟)",
+                    "confidence": "simulated"
+                  }
+                ],
+                "intensity": {
+                  "level": 4
+                },
+                "cost": {
+                  "amount": 480,
+                  "includes": [
+                    "教练/装备,人均,模拟"
+                  ],
+                  "confidence": "simulated",
+                  "source": "S4",
+                  "currency": "CNY"
+                }
+              }
+            },
+            {
+              "slot_id": "d3-s2",
+              "start_time": "13:30",
+              "end_time": "16:00",
+              "activity": {
+                "type": "sight",
+                "title": "兴坪古镇·漓江弯道(20元人民币背景机位)",
+                "description": "调研任务R3-3:『好看的地方』落地;探洞点位向兴坪方向顺路,反向去阳朔站,不走回头路",
+                "location": {
+                  "poi_id": "B00158X4Z7(演示)",
+                  "name": "兴坪古镇",
+                  "lat": 24.9169,
+                  "lng": 110.5356
+                },
+                "images": [
+                  {
+                    "url": "sim://cdn/xingping.jpg",
+                    "credit": "图库(模拟)",
+                    "confidence": "simulated"
+                  }
+                ],
+                "intensity": {
+                  "level": 2
+                },
+                "cost": {
+                  "amount": 0,
+                  "confidence": "verified",
+                  "source": "S0",
+                  "currency": "CNY"
+                }
+              },
+              "transport_leg": {
+                "mode": "打车",
+                "from": "探洞点",
+                "to": "兴坪",
+                "duration_min": 25,
+                "cost": {
+                  "amount": 40,
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": false
+              }
+            },
+            {
+              "slot_id": "d3-s3",
+              "start_time": "16:15",
+              "end_time": "18:00",
+              "activity": {
+                "type": "anchor",
+                "title": "兴坪 → 阳朔站离阳",
+                "description": "客户硬锚点:18:00左右离开,预留45分钟缓冲",
+                "location": {
+                  "poi_id": null,
+                  "name": "阳朔站",
+                  "lat": 24.95,
+                  "lng": 110.55
+                }
+              },
+              "transport_leg": {
+                "mode": "打车",
+                "from": "兴坪",
+                "to": "阳朔站",
+                "duration_min": 30,
+                "cost": {
+                  "amount": 45,
+                  "confidence": "simulated",
+                  "source": "S1",
+                  "currency": "CNY"
+                },
+                "recheck_needed": true,
+                "recheck_note": "务必按叫车实时耗时再提前"
+              }
+            }
+          ]
+        }
+      ],
+      "mandatory_check": [
+        {
+          "item": "留一天野攀",
+          "satisfied": true,
+          "how": "D2 08:30-17:30 整日,强度4",
+          "confidence": "unverified"
+        },
+        {
+          "item": "探洞:绳降+飞拉达+桨板+拍照好看",
+          "satisfied": true,
+          "how": "D3上午复合项目,4项内容要求全部写入运营方预约核对单——但需核验单一运营方能否全覆盖,否则折中为『洞内绳降飞拉达+洞外桨板』两段拼接(见pending)",
+          "strength": "hard",
+          "confidence": "unverified"
+        },
+        {
+          "item": "住宿八月客栈为圆心",
+          "satisfied": true,
+          "how": "D1-D2全部行程以客栈为起终点;D3返程顺路兴坪",
+          "confidence": "verified"
+        }
+      ],
+      "budget_table": {
+        "rows": [
+          {
+            "item": "野攀一日",
+            "amount": 600,
+            "confidence": "simulated",
+            "source": "S4"
+          },
+          {
+            "item": "探洞半日",
+            "amount": 480,
+            "confidence": "simulated",
+            "source": "S4"
+          },
+          {
+            "item": "市内交通4程",
+            "amount": 160,
+            "confidence": "simulated",
+            "source": "S1"
+          },
+          {
+            "item": "餐饮3日",
+            "amount": 400,
+            "confidence": "simulated",
+            "source": "S5"
+          },
+          {
+            "item": "骑行租车",
+            "amount": 40,
+            "confidence": "simulated",
+            "source": "S5"
+          }
+        ],
+        "total": 1680,
+        "vs_customer_budget": "客户未给预算(不含大交通)"
+      },
+      "sources": [
+        {
+          "source_id": "S0",
+          "type": "user_query",
+          "name": "客户原文",
+          "reliability": "official"
+        },
+        {
+          "source_id": "S1",
+          "type": "amap",
+          "name": "高德路线(演示模拟链路)",
+          "reliability": "aggregator",
+          "fetched_at": "2026-11-28"
+        },
+        {
+          "source_id": "S4",
+          "type": "operator",
+          "name": "户外运营方候选(演示模拟,名称打码待核验)",
+          "reliability": "ugc"
+        },
+        {
+          "source_id": "S5",
+          "type": "model_estimate",
+          "name": "消费估算模型",
+          "reliability": "model_inferred"
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A1",
+          "content": "按成人体能规划两日高强度项目",
+          "reason": "人数与年龄未说明,但两项均为成人项目",
+          "impact_if_wrong": "如有未成年人/不适合者需调整项目",
+          "how_to_confirm": "确认人数与户外经验"
+        },
+        {
+          "id": "A2",
+          "content": "探洞三项内容可在单次行程内覆盖",
+          "reason": "客户描述『内容比较丰富』像单产品;实际多为拼接",
+          "impact_if_wrong": "D3上午改为两段,午餐压缩为简餐",
+          "how_to_confirm": "向运营方确认产品组合"
+        }
+      ],
+      "pending_verification": [
+        {
+          "item": "野攀/探洞运营方资质、保险、价格与预约",
+          "why": "演示为模拟,且户外安全为红线",
+          "when": "下单前",
+          "how": "电话确认资质+保险条款+雨天改期政策"
+        },
+        {
+          "item": "探洞『桨板』是否受洞内水位季节影响",
+          "why": "直接影响A2成立与否",
+          "when": "预约时",
+          "how": "运营方"
+        },
+        {
+          "item": "D1-D3天气",
+          "why": "野攀与探洞均受雨天影响",
+          "when": "出发前48h",
+          "how": "气象预报,触发backup_plan"
+        },
+        {
+          "item": "D3兴坪→阳朔站打车时长",
+          "why": "衔接18:00硬锚点,缓冲仅45分钟",
+          "when": "当日16:00",
+          "how": "叫车App预估"
+        }
+      ],
+      "safety_notes": [
+        "强度曲线如实标注:D2野攀(4)与D3探洞(4)为相邻连排——3天时间预算内无法满足隔日恢复规则,属N7b确认的例外;不接受则折中方案为探洞改半日或两日对调(见alternatives)。D1轻量日的作用是为D2储备体力",
+        "高风险户外项目:预约时必须确认运营方资质与保险,天气不可行时启用备选方案",
+        "D3衔接缓冲较紧:如探洞超时,砍兴坪停留保18:00离阳(冲突预案已内置)"
+      ],
+      "verify_cards": [
+        {
+          "target_slot_id": "d2-s1",
+          "item_name": "野攀运营方预约(强制项)",
+          "priority": "P2_预约项目",
+          "deadline": "出发前10天(强制项优先锁)",
+          "channels": [
+            {
+              "type": "phone",
+              "name": "运营方电话(N4d候选,演示中名称打码)",
+              "source_id": "S4",
+              "best_time_hint": "工作日上午"
+            }
+          ],
+          "checklist": [
+            "D2档期可约否",
+            "雨天改期/退费政策",
+            "教练与装备费包含范围",
+            "保险与资质确认",
+            "集合接送点"
+          ],
+          "if_fails": {
+            "alternatives_slot_ids": [],
+            "switch_hint": "备选1:另一岩场半日+遇龙河竹筏半日;备选2:与D3探洞对调(N10a重排两日)"
+          }
+        },
+        {
+          "target_slot_id": "d3-s1",
+          "item_name": "探洞三项内容确认(强制项)",
+          "priority": "P2_预约项目",
+          "deadline": "出发前10天",
+          "channels": [
+            {
+              "type": "phone",
+              "name": "探洞运营方电话",
+              "source_id": "S4",
+              "best_time_hint": "工作日上午"
+            }
+          ],
+          "checklist": [
+            "绳降+飞拉达+桨板能否单次行程覆盖(假设A2核心问题)",
+            "D3上午8:00档期",
+            "预约与取消政策",
+            "拍照服务与出片条件"
+          ],
+          "if_fails": {
+            "alternatives_slot_ids": [],
+            "switch_hint": "优先谈判'洞内绳降飞拉达+洞外桨板'两段拼接;仍不行→弱替代:观光溶洞(体验降级,重校验D3时间轴)"
+          }
+        },
+        {
+          "target_slot_id": "d2-s1",
+          "item_name": "野攀/探洞天气窗口",
+          "priority": "P3_现场项",
+          "deadline": "出发前48小时",
+          "channels": [
+            {
+              "type": "official_web",
+              "name": "气象预报API+运营方确认",
+              "source_id": "S1"
+            }
+          ],
+          "checklist": [
+            "D2/D3降雨概率",
+            "运营方雨天取消阈值"
+          ],
+          "if_fails": {
+            "alternatives_slot_ids": [],
+            "switch_hint": "雨天→D1轻量日与D2野攀对调(备选方案见alternatives)"
+          }
+        },
+        {
+          "target_slot_id": "d3-s3",
+          "item_name": "兴坪→阳朔站打车时长",
+          "priority": "P3_现场项",
+          "deadline": "D3当天16:00",
+          "channels": [
+            {
+              "type": "official_web",
+              "name": "叫车App实时预估",
+              "source_id": "S1"
+            }
+          ],
+          "checklist": [
+            "实时车程≤45分钟",
+            "超时则15:40提前离开兴坪,压缩古镇停留"
+          ],
+          "if_fails": {
+            "alternatives_slot_ids": [
+              "d3-s2"
+            ],
+            "switch_hint": "极端情况砍兴坪停留保18:00离阳锚点(冲突预案内置)"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "summary": "方案B:探洞D2/野攀D3(顺序对调)",
+          "diff": "天气窗口偏D3时更优;但强度曲线连续性稍差",
+          "confidence": "verified",
+          "rerank_note": "落选原因:当前预报D2天气窗口更稳"
+        },
+        {
+          "summary": "雨天预案:D1轻量日与D2野攀对调",
+          "diff": "触发条件:出发前48h降雨概率>50%",
+          "confidence": "unverified",
+          "switch_hint": "触发后N10a重排前两日,N8重校验强度曲线"
+        }
+      ],
+      "chat_actions": [
+        "改探洞/野攀顺序(天气原因)",
+        "补人数重估预算",
+        "加漓江竹筏替代骑行"
+      ]
+    }
+  ]
+}

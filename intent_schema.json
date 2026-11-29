@@ -1,0 +1,177 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "travel-intent-schema/v1",
+  "title": "AI 旅行规划 Agent · 意图识别节点输出结构 (intent_node_output)",
+  "description": "意图节点只做『忠实提取 + 显式标注』，不做事实判断、不编造数据。三态置信标注贯穿全 schema：explicit(客户明说) / inferred(可推断,附依据) / ambiguous(需澄清)。所有下游需要的事实性信息(价格/营业时间/项目提供方)一律只打 research_needed 标记，由调研子 agent 填充。",
+  "type": "object",
+  "required": ["query_id", "raw_query", "travelers", "destination", "time", "confidence_map"],
+  "properties": {
+    "merge_version": {"type": "integer", "description": "IntentState 合并版本号,每轮 diff merge 后递增,跨会话恢复与冲突审计用"},
+    "query_id": {"type": "string", "description": "请求编号"},
+    "raw_query": {"type": "string", "description": "客户原话，保留不改写，供澄清与审计回溯"},
+
+    "travelers": {
+      "type": "object",
+      "description": "精确到年龄/月龄。年龄结构只透传原始事实,权威强度限制由下游节奏策略层合成(防止双头生产)",
+      "properties": {
+        "adults": {"type": ["integer", "null"]},
+        "children": {"type": "array", "items": {"type": "object", "properties": {
+          "age_years": {"type": "integer", "description": "4岁填这里"},
+          "age_months": {"type": "integer", "description": "18个月填这里，婴幼儿判定用"}
+        }}},
+        "seniors": {"type": "integer", "description": "60+，客户明说才算"},
+        "composition": {"type": "string", "description": "如:情侣/家庭/朋友/未说明"},
+        "confidence": {"enum": ["explicit", "inferred", "ambiguous", "missing"]}
+      }
+    },
+
+    "origin": {"type": "object", "properties": {
+      "location": {"type": ["string", "null"]},
+      "confidence": {"enum": ["explicit", "inferred", "ambiguous", "missing"]},
+      "evidence": {"type": "string", "description": "inferred 时必须给出原文依据"}
+    }},
+
+    "destination": {"type": "object", "properties": {
+      "base": {"type": ["string", "null"], "description": "行程基地城市(如有)"},
+      "confirmed": {"type": "array", "items": {"type": "string"}, "description": "客户明确点名的目的地/景点(升格为 mandatory_items)"},
+      "suggested_regions": {"type": "array", "items": {"type": "string"}, "description": "客户给了大区域但未锁定具体点位"},
+      "ambiguous": {"type": "array", "items": {"type": "object", "properties": {
+        "raw": {"type": "string", "description": "原文实体，如『重组』"},
+        "guesses": {"type": "array", "items": {"type": "object", "properties": {"value": {"type": "string"}, "reason": {"type": "string"}}}},
+        "action": {"const": "clarify_before_planning"}
+      }, "required": ["raw", "guesses", "action"]}}
+    }},
+
+    "time": {"type": "object", "properties": {
+      "total_days": {"type": "object", "properties": {
+        "value": {"type": ["integer", "null"]},
+        "flexible_range": {"type": "array", "items": {"type": "integer"}, "description": "如 5-7 天填 [5,7]，触发多方案生成"}
+      }},
+      "dates": {"type": "object", "properties": {
+        "start": {"type": "object", "properties": {
+          "raw": {"type": "string"},
+          "normalized": {"type": "string", "description": "MM-DD 或 ISO 日期;客户没给年份/月份则保留缺口并标 unresolved"},
+          "year_unspecified": {"type": "boolean"}
+        }},
+        "end": {"$ref": "#/properties/time/properties/dates/properties/start"}
+      }},
+      "pace": {"type": ["string", "null"], "description": "客户原话节奏表述(特种兵/适中/悠闲/介于其间等)。意图层只存原话不做解释;下游由节奏策略层(v2.4)与隐式信号(人群/行程结构)合成为数值化策略参数"}
+    }},
+
+    "schedule_anchors": {"type": "array", "description": "规则1核心机制：不可移动的硬锚点(航班/展会/到离时间/已定住宿/固定时间窗)。规划节点必须先钉锚点，再在锚点切出的空档内规划，天然实现『把行程拆成多段』",
+      "items": {"type": "object", "required": ["name", "type", "fixed"], "properties": {
+        "name": {"type": "string"},
+        "type": {"enum": ["flight_arrival", "flight_departure", "train_arrival", "train_departure", "expo_or_event", "fixed_time_window", "accommodation_checkin", "other"]},
+        "date": {"type": "string"},
+        "day_index": {"type": ["integer", "null"], "description": "客户用相对日期时(第1天/2号)填这个"},
+        "time_window": {"type": ["array", "null"], "description": ["起","止"]},
+        "location": {"type": ["string", "null"]},
+        "fixed": {"type": "boolean"},
+        "note": {"type": "string"}
+      }}
+    },
+
+    "free_windows": {"type": "array", "description": "⚠仅供人工审阅的辅助预览,非权威字段。生产管线中锚点切空档由 N6a 确定性代码从 schedule_anchors 派生,LLM 输出中应置空(意图层零事实承诺原则)",
+      "items": {"type": "object", "properties": {
+        "id": {"type": "string"},
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "base_location": {"type": ["string", "null"], "description": "该时段客户所在位置"},
+        "note": {"type": "string"}
+      }}
+    },
+
+    "transport": {"type": "object", "properties": {
+      "fixed_modes": {"type": "array", "items": {"type": "string"}, "description": "客户指定:高铁等，硬约束"},
+      "known_legs": {"type": "array", "items": {"type": "object", "properties": {
+        "from": {"type": "string"}, "to": {"type": "string"},
+        "mode": {"type": "string"}, "date": {"type": "string"}, "time": {"type": ["string", "null"]},
+        "confidence": {"enum": ["explicit", "inferred"]}
+      }}},
+      "open_questions": {"type": "array", "items": {"type": "string"}}
+    }},
+
+    "accommodation": {"type": "object", "properties": {
+      "fixed": {"type": ["object", "null"], "description": "已订住宿 = 位置锚点，所有规划围绕它", "properties": {
+        "name": {"type": "string"}, "location_hint": {"type": ["string", "null"]}
+      }},
+      "preference": {"type": ["string", "null"]}
+    }},
+
+    "mandatory_items": {"type": "array", "description": "规则4核心机制：客户点名必须满足的景点/项目，时间地点都要迁就它们。强度用 flexibility 表达",
+      "items": {"type": "object", "required": ["name", "kind"], "properties": {
+        "name": {"type": "string"},
+        "kind": {"enum": ["attraction", "activity", "theme"]},
+        "duration_request": {"type": ["string", "null"], "description": "客户要求的时长:1整天/半天等"},
+        "time_window": {"type": ["object", "null"], "description": "客户指定的时间偏好窗(如零食王国 28-30号早上)", "properties": {
+          "from": {"type": "string"}, "to": {"type": "string"},
+          "preferred_time_of_day": {"type": ["string", "null"]}
+        }},
+        "flexibility": {"enum": ["date_flexible", "soft_preferred_window", "hard_window"]},
+        "reason_from_query": {"type": ["string", "null"], "description": "客户给出的理由,如『需要排队』,供规划节点理解约束强度"},
+        "content_requirements": {"type": "array", "items": {"type": "string"}, "description": "项目内容要求,如探洞要含绳降/飞拉达/桨板/出片"},
+        "seasonal_check_needed": {"type": "boolean", "description": "命中现象观赏类词表(蓝眼泪/极光/候鸟/花海/雾凇/大潮/萤火虫等)时置true,触发N4d时序存在检查并经N8校验日期是否落在体验存在窗口内。意图层只打标不判断事实"},
+        "research_needed": {"type": "array", "items": {"type": "string"}, "description": "需要调研子agent回答的事实问题:哪些景点提供该项目的运营方、时长、预约要求、营业时间等。意图层禁止自行填答案"}
+      }}
+    },
+
+    "route_constraints": {"type": "object", "description": "规则5:顺路优先、拓扑约束、冲突预案", "properties": {
+      "no_backtrack": {"type": "boolean"},
+      "nearby_priority": {"type": "boolean", "description": "默认 true:顺路规划高优先级"},
+      "known_route_hint": {"type": ["string", "null"], "description": "意图层可给的方向性提示(非排程结论)"},
+      "conflict_watch": {"type": "array", "items": {"type": "string"}, "description": "预判的空间/时间冲突点,触发规划节点输出折中方案或多方案"}
+    }},
+
+    "crowd_avoidance": {"type": "array", "description": "明确的人潮规避诉求(如避开十一人潮、需要排队)", "items": {"type": "object", "properties": {
+      "what": {"type": "string"}, "when": {"type": ["string", "null"]}
+    }}},
+
+    "preferences": {"type": "object", "properties": {
+      "themes": {"type": "array", "items": {"type": "object", "properties": {
+        "name": {"type": "string"}, "weight": {"enum": ["dominant", "high", "normal"]},
+        "confidence": {"enum": ["explicit", "inferred"]}
+      }}},
+      "styles": {"type": "array", "items": {"type": "string"}, "description": "出片/小众/本地人视角等"}
+    }},
+
+    "budget": {"type": "object", "properties": {
+      "total": {"type": ["number", "null"]},
+      "currency": {"const": "CNY"},
+      "scope_known": {"type": "boolean", "description": "客户是否说明预算涵盖范围(含不含大交通/住宿)"},
+      "level": {"type": ["string", "null"], "description": "如:中等消费(模糊词)"},
+      "vague_terms": {"type": "array", "items": {"type": "string"}, "description": "规则3:模糊消费词一律转调研任务,意图层不解释"}
+    }},
+
+    "research_tasks": {"type": "array", "description": "规则3出口:由模糊词/强制项/预算/人潮派生出的调研任务清单，一个 task 对应一个子 agent 作业单",
+      "items": {"type": "object", "required": ["task_id", "type", "target"], "properties": {
+        "task_id": {"type": "string"},
+        "type": {"enum": ["avg_spend", "photo_spots", "operator_lookup", "crowd_level", "accessibility", "transport_cost", "business_hours", "weather", "temporal_existence"]},
+        "target": {"type": "string"},
+        "feeds": {"type": "string", "description": "结果喂给哪个下游:planner/budget_validator/..."},
+        "trigger": {"type": "string", "description": "从哪条原文派生"}
+      }}
+    },
+
+    "deliverables": {"type": "array", "items": {"type": "string"}, "description": "客户明确要求的输出物:交通费明细/大小交通方案/车站路线等"},
+
+    "clarification_questions": {"type": "array", "items": {"type": "object", "properties": {
+      "question": {"type": "string"},
+      "why": {"type": "string"},
+      "blocking": {"type": "boolean", "description": "true=不澄清就无法出可靠方案,必须先问;false=可按默认值出方案并标注假设"}
+    }}},
+
+    "downstream_flags": {"type": "object", "properties": {
+      "needs_multi_plan": {"type": "boolean", "description": "天数弹性/返程可选/冲突不可调和时置 true,规划节点输出多方案"},
+      "risk_flags": {"type": "array", "items": {"type": "string"}, "description": "人群风险(婴幼儿/高原)/季节风险/预算可行性预警等,只标事实性风险,不下结论"},
+      "safety_constraints": {"type": "array", "items": {"type": "string"}, "description": "由年龄结构打的粗粒度安全标记(如'含18月龄婴幼儿'),仅供下游参考与审计。权威强度限制由节奏策略层三信号合成,N8校验后者——防止双头生产"}
+    }},
+
+    "confidence_map": {"type": "object", "description": "审计用:记录哪些字段是推断的、哪些原文有歧义,禁止模型默默脑补",
+      "properties": {
+        "inferred_fields": {"type": "array", "items": {"type": "string"}},
+        "ambiguous_fields": {"type": "array", "items": {"type": "string"}},
+        "missing_fields": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

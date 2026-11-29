@@ -1,0 +1,6 @@
+# 临时/中间产物
+~$*
+*_raw.html
+test_*.mmd
+*.log
+.skill-state/

@@ -1,0 +1,7 @@
+flowchart LR
+    subgraph X["横切层: 全节点共享"]
+      SSE["SSE 渐进推送<br/>过程流:进度+预计剩余时间+降级通知<br/>内容流:卡片级,见2.4<br/>支持 Last-Event-ID 重放"]
+      CKPT["PostgreSQL Checkpointer<br/>intent/research/draft三检查点<br/>断点恢复·幂等键"]
+      QUOTA["每用户每日额度<br/>防接口费刷穿"]
+      TEL["Telemetry 累加器<br/>LLM次数/Token/接口调用/费用<br/>写入 doc_meta.telemetry"]
+    end

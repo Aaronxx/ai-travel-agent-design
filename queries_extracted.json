@@ -1,0 +1,483 @@
+{
+  "meta": {
+    "description": "意图识别节点 golden 输出集：10 条真实客户需求的结构化提取。提取原则：只忠实转录+显式标注，推断必须附证据，模糊词转调研任务，事实性问题只打 research_needed 不填答案。",
+    "session_date_for_relative_parsing": "2026-11-28"
+  },
+  "extractions": [
+    {
+      "query_id": "Q1",
+      "raw_query": "我想去新疆玩7天，我和我女朋友2个人，我们的机票是9月25号下午3点半到乌鲁木齐机场，然后7天后中午十二点半再从乌鲁木齐机场回杭州。我们希望去阿勒泰还有赛里木湖玩一下。",
+      "travelers": {"adults": 2, "children": [], "seniors": 0, "composition": "情侣", "confidence": "explicit"},
+      "origin": {"location": "杭州", "confidence": "inferred", "evidence": "返程为『从乌鲁木齐机场回杭州』"},
+      "destination": {
+        "base": "乌鲁木齐",
+        "confirmed": ["阿勒泰", "赛里木湖"],
+        "suggested_regions": ["新疆"],
+        "ambiguous": []
+      },
+      "time": {
+        "total_days": {"value": 7, "flexible_range": null},
+        "dates": {
+          "start": {"raw": "9月25日", "normalized": "09-25", "year_unspecified": true},
+          "end": {"raw": "7天后（返程当天中午）", "normalized": "10-02", "year_unspecified": true, "basis": "09-25 + 7天"}
+        },
+        "pace": null
+      },
+      "schedule_anchors": [
+        {"name": "抵达乌鲁木齐", "type": "flight_arrival", "date": "09-25", "time_window": ["15:30", null], "location": "乌鲁木齐机场", "fixed": true, "note": "机票已订"},
+        {"name": "乌鲁木齐返程", "type": "flight_departure", "date": "10-02", "time_window": ["12:30", null], "location": "乌鲁木齐机场", "fixed": true, "note": "机票已订，飞往杭州"}
+      ],
+      "free_windows": [
+        {"id": "seg1", "from": "09-25 15:30后（含机场进城）", "to": "10-02 12:30前（需提前抵港）", "base_location": "乌鲁木齐", "note": "有效游玩约6天半，首尾被航班压缩"}
+      ],
+      "transport": {
+        "fixed_modes": [],
+        "known_legs": [
+          {"from": "杭州", "to": "乌鲁木齐", "mode": "飞机", "date": "09-25", "time": "15:30抵达", "confidence": "inferred"},
+          {"from": "乌鲁木齐", "to": "杭州", "mode": "飞机", "date": "10-02", "time": "12:30起飞", "confidence": "explicit"}
+        ],
+        "open_questions": ["疆内交通方式未指定：自驾/包车/公共交通，直接决定7天环线可行性"]
+      },
+      "accommodation": {"fixed": null, "preference": null},
+      "mandatory_items": [
+        {"name": "阿勒泰", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": null, "content_requirements": [], "research_needed": ["阿勒泰与赛里木湖之间交通接驳方式与耗时", "两地顺路路线方案(乌市出发环线)"]},
+        {"name": "赛里木湖", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": null, "content_requirements": [], "research_needed": []}
+      ],
+      "route_constraints": {"no_backtrack": false, "nearby_priority": true, "known_route_hint": "阿勒泰在北疆北部、赛里木湖在西线博州方向，两地相距很远，7天含两端机场时间需环线顺路设计", "conflict_watch": ["两地拉链式往返乌市会导致大量回头路，环线需外部交通支持"]},
+      "crowd_avoidance": [],
+      "preferences": {"themes": [], "styles": []},
+      "budget": {"total": null, "currency": "CNY", "scope_known": false, "level": null, "vague_terms": []},
+      "research_tasks": [
+        {"task_id": "R1-1", "type": "accessibility", "target": "乌鲁木齐-阿勒泰-赛里木湖环线交通方式对比(耗时/成本/班次)", "feeds": "planner + transport_plan", "trigger": "mandatory 双目的地相距远"}
+      ],
+      "deliverables": [],
+      "clarification_questions": [
+        {"question": "疆内想自驾、包车还是坐公共交通？", "why": "北疆环线跨度大，交通方式决定7天行程是否可行", "blocking": true},
+        {"question": "总预算大概多少？", "why": "疆内包车/自驾成本差异极大", "blocking": false}
+      ],
+      "downstream_flags": {
+        "needs_multi_plan": false,
+        "risk_flags": ["9月底阿勒泰山区已入秋，夜间低温，需调研届时开放情况"],
+        "safety_constraints": []
+      },
+      "confidence_map": {"inferred_fields": ["origin.location", "known_legs[0]"], "ambiguous_fields": [], "missing_fields": ["budget", "accommodation", "pace"]}
+    },
+
+    {
+      "query_id": "Q2",
+      "raw_query": "帮我规划下国庆去三亚的行程，三大一小，小朋友18个月，5天，我喜欢去年轻人喜欢去的地方，出片；小朋友可以有一个玩的，体验差不多的地方，预算2万。",
+      "travelers": {"adults": 3, "children": [{"age_months": 18}], "seniors": 0, "composition": "家庭(含18个月婴幼儿)", "confidence": "explicit"},
+      "origin": {"location": null, "confidence": "missing"},
+      "destination": {"base": null, "confirmed": ["三亚"], "suggested_regions": [], "ambiguous": []},
+      "time": {
+        "total_days": {"value": 5, "flexible_range": null},
+        "dates": {
+          "start": {"raw": "国庆", "normalized": "10-01(假定,国庆假期内)", "year_unspecified": true},
+          "end": {"raw": null, "normalized": "10-05(按5天推定)", "year_unspecified": true}
+        },
+        "pace": null
+      },
+      "schedule_anchors": [],
+      "free_windows": [],
+      "transport": {"fixed_modes": [], "known_legs": [], "open_questions": ["大小交通均未说明", "18个月婴幼儿乘机/乘车注意事项需提醒"]},
+      "accommodation": {"fixed": null, "preference": null},
+      "mandatory_items": [
+        {"name": "小朋友可玩、体验差不多的地方", "kind": "theme", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": "随行18个月幼儿", "content_requirements": ["婴幼儿友好", "与成人行程可同场体验"], "research_needed": ["三亚适合18月龄幼儿的场所清单及营业时间、亲子设施"]}
+      ],
+      "route_constraints": {"no_backtrack": false, "nearby_priority": true, "known_route_hint": null, "conflict_watch": ["『年轻人出片地』与『婴幼儿活动场所』天然分离，需就近配对安排"]},
+      "crowd_avoidance": [{"what": "国庆黄金周人流", "when": "全程"}],
+      "preferences": {"themes": [
+        {"name": "年轻人喜欢去的地方", "weight": "high", "confidence": "explicit"},
+        {"name": "拍照出片", "weight": "dominant", "confidence": "explicit"}
+      ], "styles": ["出片"]},
+      "budget": {"total": 20000, "currency": "CNY", "scope_known": false, "level": null, "vague_terms": []},
+      "research_tasks": [
+        {"task_id": "R2-1", "type": "photo_spots", "target": "三亚年轻人热门出片机位(海滩/咖啡馆/日落点)", "feeds": "planner", "trigger": "『出片』为模糊偏好词"},
+        {"task_id": "R2-2", "type": "operator_lookup", "target": "三亚18月龄幼儿可玩场所(营业时间/预约/安全要求)", "feeds": "planner", "trigger": "强制亲子需求"}
+      ],
+      "deliverables": [],
+      "clarification_questions": [
+        {"question": "2万预算含不含往返机票和住宿？", "why": "影响预算分配与方案档次", "blocking": false},
+        {"question": "从哪个城市出发？具体哪5天（10月1-5日吗）？", "why": "确定大交通与日期锚点", "blocking": true}
+      ],
+      "downstream_flags": {
+        "needs_multi_plan": false,
+        "risk_flags": ["国庆三亚为顶流时段，酒店/机票价格峰值，预算需校验", "带婴幼儿出行节奏受限(午睡/防暑)"],
+        "safety_constraints": ["18个月婴幼儿：全程避免高强度/深水/长时间曝晒项目，每日预留午休窗口，场所需婴幼儿安全评估"]
+      },
+      "confidence_map": {"inferred_fields": ["dates.start(国庆→10-01)"], "ambiguous_fields": ["budget.scope_known=false"], "missing_fields": ["origin", "具体日期", "pace"]}
+    },
+
+    {
+      "query_id": "Q3",
+      "raw_query": "我要去阳朔，一共3天，第一天12点左右到阳朔高铁站，第三天18点左右在阳朔站离开。住宿已经定好在八月客栈，需要留一天野攀，想玩探洞（内容比较丰富，绳降、飞拉达、桨板都有，最好拍照也好看），剩下时间可以安排一些附近好看的地方或者有趣的体验。",
+      "travelers": {"adults": null, "children": [], "seniors": 0, "composition": "未说明(野外项目仅成人可参与,按成人对待)", "confidence": "missing"},
+      "origin": {"location": null, "confidence": "missing"},
+      "destination": {"base": "阳朔", "confirmed": [], "suggested_regions": ["阳朔"], "ambiguous": []},
+      "time": {
+        "total_days": {"value": 3, "flexible_range": null},
+        "dates": {"start": {"raw": "第一天", "normalized": "D+0(未给日历日期)", "year_unspecified": true}, "end": {"raw": "第三天", "normalized": "D+2", "year_unspecified": true}},
+        "pace": null
+      },
+      "schedule_anchors": [
+        {"name": "抵达阳朔", "type": "train_arrival", "day_index": 1, "time_window": ["12:00", null], "location": "阳朔高铁站", "fixed": true, "note": "住宿已订：八月客栈 → 行程以客栈为位置锚点"},
+        {"name": "离开阳朔", "type": "train_departure", "day_index": 3, "time_window": ["18:00", null], "location": "阳朔站", "fixed": true, "note": null}
+      ],
+      "free_windows": [
+        {"id": "seg1", "from": "D1 约12:00后", "to": "D3 18:00前", "base_location": "阳朔·八月客栈", "note": "共约2.5天，扣除强制项后剩余为自由段"}
+      ],
+      "transport": {"fixed_modes": ["高铁(抵达)"], "known_legs": [], "open_questions": ["返程交通未说明(18:00在阳朔站离开，去向未知)"]},
+      "accommodation": {"fixed": {"name": "八月客栈", "location_hint": "阳朔"}, "preference": null},
+      "mandatory_items": [
+        {"name": "野攀(野外攀岩)", "kind": "activity", "duration_request": "1整天", "time_window": null, "flexibility": "date_flexible", "reason_from_query": "『留一天』", "content_requirements": [], "research_needed": ["阳朔野攀运营方/教练预约要求、适合日期(体力恢复考虑)", "该项目营业与安全要求"]},
+        {"name": "探洞", "kind": "activity", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": null, "content_requirements": ["绳降", "飞拉达", "桨板", "拍照出片"], "research_needed": ["提供绳降+飞拉达+桨板复合探洞产品的运营方清单、时长、预约、口碑", "与野攀日不冲突的排期可行性"]}
+      ],
+      "route_constraints": {"no_backtrack": false, "nearby_priority": true, "known_route_hint": "以八月客栈为圆心做周边顺路安排", "conflict_watch": ["野攀全天+探洞半天以上，两个高强度项目挤在2.5天内，体力与排期是主要冲突点"]},
+      "crowd_avoidance": [],
+      "preferences": {"themes": [{"name": "好看的地方/有趣的体验(模糊)", "weight": "normal", "confidence": "explicit"}], "styles": ["拍照好看"]},
+      "budget": {"total": null, "currency": "CNY", "scope_known": false, "level": null, "vague_terms": []},
+      "research_tasks": [
+        {"task_id": "R3-1", "type": "operator_lookup", "target": "阳朔复合探洞产品(绳降/飞拉达/桨板/出片)运营方", "feeds": "planner", "trigger": "mandatory_items[1]"},
+        {"task_id": "R3-2", "type": "operator_lookup", "target": "阳朔野攀一日服务", "feeds": "planner", "trigger": "mandatory_items[0]"},
+        {"task_id": "R3-3", "type": "photo_spots", "target": "八月客栈周边好看/有趣的顺路体验", "feeds": "planner", "trigger": "『剩下时间…好看的地方或者有趣的体验』"}
+      ],
+      "deliverables": [],
+      "clarification_questions": [
+        {"question": "同行几个人？是否都有攀岩/探洞经验？", "why": "影响项目选择与安全评估", "blocking": false}
+      ],
+      "downstream_flags": {
+        "needs_multi_plan": false,
+        "risk_flags": ["两个高强度户外项目连排，需中间留恢复时间", "户外项目受天气影响大，需备室内替代方案"],
+        "safety_constraints": ["野外攀岩/探洞为高风险项目：需确认运营方资质、保险、天气取消政策"]
+      },
+      "confidence_map": {"inferred_fields": [], "ambiguous_fields": [], "missing_fields": ["travelers人数", "origin", "budget", "日历日期"]}
+    },
+
+    {
+      "query_id": "Q4",
+      "raw_query": "生成一个大理、香格里拉、虎跳峡、泸沽湖、丽江的七天行程，更喜欢自然风光，可以轻徒步，明天出发。",
+      "travelers": {"adults": null, "children": [], "seniors": 0, "composition": "未说明", "confidence": "missing"},
+      "origin": {"location": null, "confidence": "missing"},
+      "destination": {"base": null, "confirmed": ["大理", "香格里拉", "虎跳峡", "泸沽湖", "丽江"], "suggested_regions": ["滇西北"], "ambiguous": []},
+      "time": {
+        "total_days": {"value": 7, "flexible_range": null},
+        "dates": {"start": {"raw": "明天", "normalized": "2026-11-29(会话日期+1)", "year_unspecified": false}, "end": {"raw": null, "normalized": "2026-12-05(按7天推定)", "year_unspecified": false}},
+        "pace": null
+      },
+      "schedule_anchors": [],
+      "free_windows": [{"id": "seg1", "from": "2026-11-29", "to": "2026-12-05", "base_location": null, "note": "七天全开放，无硬锚点"}],
+      "transport": {"fixed_modes": [], "known_legs": [], "open_questions": ["5地间交通方式未说明，滇西北公共交通不便"]},
+      "accommodation": {"fixed": null, "preference": null},
+      "mandatory_items": [
+        {"name": "大理", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": null, "content_requirements": [], "research_needed": []},
+        {"name": "香格里拉", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": null, "content_requirements": [], "research_needed": ["11月底冬季开放情况(普达措等)"]},
+        {"name": "虎跳峡", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": "『可以轻徒步』", "content_requirements": ["轻徒步路线(非全程徒步)"], "research_needed": ["高路徒步 vs 景区栈道的轻量选项、冬季安全提示"]},
+        {"name": "泸沽湖", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": null, "content_requirements": [], "research_needed": ["冬季路况/环湖交通"]},
+        {"name": "丽江", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": null, "content_requirements": [], "research_needed": []}
+      ],
+      "route_constraints": {
+        "no_backtrack": false,
+        "nearby_priority": true,
+        "known_route_hint": "经典滇西北环线：大理→丽江→泸沽湖(丽江东侧)→返回丽江→虎跳峡→香格里拉，或反向；泸沽湖为支线尽头，必然存在一段往返",
+        "conflict_watch": ["5个目的地在7天内，且泸沽湖是断头支线，存在『不走回头路』与总时长的天然张力；顺序方案应给出对比", "冬季道路(香格里拉/泸沽湖海拔高)可能影响可行性"]
+      },
+      "crowd_avoidance": [],
+      "preferences": {"themes": [{"name": "自然风光", "weight": "dominant", "confidence": "explicit"}, {"name": "轻徒步", "weight": "high", "confidence": "explicit"}], "styles": []},
+      "budget": {"total": null, "currency": "CNY", "scope_known": false, "level": null, "vague_terms": []},
+      "research_tasks": [
+        {"task_id": "R4-1", "type": "accessibility", "target": "五地间公共交通/包车班次与耗时矩阵", "feeds": "planner", "trigger": "多目的地+交通未指定"},
+        {"task_id": "R4-2", "type": "accessibility", "target": "11月底滇西北各景点冬季开放与路况", "feeds": "planner", "trigger": "出发日期为冬季"}
+      ],
+      "deliverables": [],
+      "clarification_questions": [
+        {"question": "几个人出行？有没有高原反应顾虑（香格里拉海拔约3300米）？", "why": "影响轻徒步强度与住宿地安排", "blocking": false},
+        {"question": "交通方式偏好？", "why": "决定环线节奏", "blocking": true}
+      ],
+      "downstream_flags": {
+        "needs_multi_plan": true,
+        "risk_flags": ["冬季出发：香格里拉/泸沽湖海拔高、昼夜温差大，需调研实时路况与开放状态", "七天五地节奏偏紧凑，与『轻徒步』诉求可能冲突"],
+        "safety_constraints": ["高海拔地区行程节奏需放缓，避免抵达当天高强度徒步"]
+      },
+      "confidence_map": {"inferred_fields": ["dates.end(按7天推定)"], "ambiguous_fields": [], "missing_fields": ["travelers", "origin", "budget"]}
+    },
+
+    {
+      "query_id": "Q5",
+      "raw_query": "从杭州出发，去上海三天两夜，2号下午出发，3号白天在上海新国际博览中心，4号中午回杭州。帮我规划车站路线和晚上适合的行程。",
+      "travelers": {"adults": null, "children": [], "seniors": 0, "composition": "未说明(『帮我』暂按单人推断)", "confidence": "inferred"},
+      "origin": {"location": "杭州", "confidence": "explicit"},
+      "destination": {"base": "上海", "confirmed": ["上海新国际博览中心(白天地陪)"], "suggested_regions": ["上海"], "ambiguous": []},
+      "time": {
+        "total_days": {"value": 3, "flexible_range": null},
+        "dates": {"start": {"raw": "2号下午", "normalized": "2号(月份未指定,day_index=1)下午", "year_unspecified": true}, "end": {"raw": "4号中午", "normalized": "4号(未指定月份,day_index=3)中午", "year_unspecified": true}},
+        "pace": null
+      },
+      "schedule_anchors": [
+        {"name": "杭州→上海出发", "type": "other", "day_index": 1, "time_window": ["下午", null], "location": "杭州(车站)", "fixed": true, "note": "出发时段硬约束"},
+        {"name": "展会(白天全程占用)", "type": "expo_or_event", "day_index": 2, "time_window": ["白天", "傍晚散场"], "location": "上海新国际博览中心", "fixed": true, "note": "规则1典型：全天被占用，行程必须拆段绕行"},
+        {"name": "返程回杭州", "type": "train_departure", "day_index": 3, "time_window": ["中午", null], "location": "上海(车站)", "fixed": true, "note": null}
+      ],
+      "free_windows": [
+        {"id": "seg1", "from": "D1 下午抵沪后", "to": "D1 当晚", "base_location": "上海(住宿点未定)", "note": "D1傍晚+夜间可规划"},
+        {"id": "seg2", "from": "D2 展会散场后", "to": "D2 当晚", "base_location": "上海(会展中心周边)", "note": "『晚上适合的行程』主要指此段"},
+        {"id": "seg3", "from": "D3 早上", "to": "D3 中午返程前", "base_location": "上海", "note": "约半天"}
+      ],
+      "transport": {"fixed_modes": ["火车(杭州-上海,车站路线待规划)"], "known_legs": [], "open_questions": ["沪杭车站/班次选择即『车站路线』诉求"]},
+      "accommodation": {"fixed": null, "preference": null},
+      "mandatory_items": [],
+      "route_constraints": {"no_backtrack": false, "nearby_priority": true, "known_route_hint": "D2 晚上行程应选会展中心顺路可达区域(地铁2号线沿线)", "conflict_watch": []},
+      "crowd_avoidance": [],
+      "preferences": {"themes": [], "styles": []},
+      "budget": {"total": null, "currency": "CNY", "scope_known": false, "level": null, "vague_terms": ["晚上适合的行程(由调研补全)"]},
+      "research_tasks": [
+        {"task_id": "R5-1", "type": "transport_cost", "target": "杭州↔上海车站班次路线及酒店-会展中心-车站接驳", "feeds": "transport_plan", "trigger": "『规划车站路线』"},
+        {"task_id": "R5-2", "type": "business_hours", "target": "新国际博览中心晚间散场后顺路的夜间体验(营业时间校验)", "feeds": "planner", "trigger": "『晚上适合的行程』"}
+      ],
+      "deliverables": ["车站路线规划", "晚上适合的行程"],
+      "clarification_questions": [
+        {"question": "出行月份是几月？(2号/3号/4号未给月份)", "why": "确定日期与展会背景", "blocking": false},
+        {"question": "上海两晚住哪个区域？", "why": "夜间行程与车站路线围绕住宿点设计", "blocking": false}
+      ],
+      "downstream_flags": {
+        "needs_multi_plan": false,
+        "risk_flags": [],
+        "safety_constraints": []
+      },
+      "confidence_map": {"inferred_fields": ["travelers.composition"], "ambiguous_fields": ["dates(月份缺失)"], "missing_fields": ["travelers人数", "budget", "住宿"]}
+    },
+
+    {
+      "query_id": "Q6",
+      "raw_query": "上海去青岛、威海、烟台，玩一圈，大概五到七天，给个攻略，预算三千以内，要交通便利点的，附上交通费和门票费。",
+      "travelers": {"adults": null, "children": [], "seniors": 0, "composition": "未说明", "confidence": "missing"},
+      "origin": {"location": "上海", "confidence": "explicit"},
+      "destination": {"base": null, "confirmed": ["青岛", "威海", "烟台"], "suggested_regions": ["山东半岛"], "ambiguous": []},
+      "time": {
+        "total_days": {"value": null, "flexible_range": [5, 7]},
+        "dates": {"start": {"raw": null, "normalized": null, "year_unspecified": true}, "end": {"raw": null, "normalized": null, "year_unspecified": true}},
+        "pace": null
+      },
+      "schedule_anchors": [],
+      "free_windows": [],
+      "transport": {"fixed_modes": [], "known_legs": [{"from": "上海", "to": "山东半岛", "mode": null, "date": null, "time": null, "confidence": "missing"}], "open_questions": ["『交通便利』标准未量化：发车频次？步行距离？"]},
+      "accommodation": {"fixed": null, "preference": null},
+      "mandatory_items": [
+        {"name": "青岛", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": null, "content_requirements": [], "research_needed": []},
+        {"name": "威海", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": null, "content_requirements": [], "research_needed": []},
+        {"name": "烟台", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": null, "content_requirements": [], "research_needed": []}
+      ],
+      "route_constraints": {"no_backtrack": false, "nearby_priority": true, "known_route_hint": "三城沿海岸线排布，青岛→威海→烟台(或反向)为顺路环线", "conflict_watch": ["3000元含大交通在5-7天多城行程中大概率紧张，需预算校验并可能触发方案降级"]},
+      "crowd_avoidance": [],
+      "preferences": {"themes": [], "styles": ["交通便利"]},
+      "budget": {"total": 3000, "currency": "CNY", "scope_known": false, "level": null, "vague_terms": ["交通便利(模糊)"]},
+      "research_tasks": [
+        {"task_id": "R6-1", "type": "transport_cost", "target": "上海↔青岛大交通 + 青烟威城际交通的真实票价矩阵", "feeds": "budget_validator", "trigger": "预算硬约束+要求附交通费"},
+        {"task_id": "R6-2", "type": "avg_spend", "target": "青岛/威海/烟台人均消费与主要景点门票价格", "feeds": "budget_validator + planner", "trigger": "要求附门票费"},
+        {"task_id": "R6-3", "type": "crowd_level", "target": "三地5天版 vs 7天版取舍依据", "feeds": "planner", "trigger": "天数弹性"}
+      ],
+      "deliverables": ["攻略", "交通费明细", "门票费明细"],
+      "clarification_questions": [
+        {"question": "几个人出行？3000是每人还是总共？含住宿吗？", "why": "预算可行性完全取决于口径", "blocking": true},
+        {"question": "具体出发日期？", "why": "交通价格随日期波动大", "blocking": true}
+      ],
+      "downstream_flags": {
+        "needs_multi_plan": true,
+        "risk_flags": ["预算3000元对5-7天跨三城行程(含大交通)偏紧，需先跑预算校验，不通过则输出降级方案或折中建议"],
+        "safety_constraints": []
+      },
+      "confidence_map": {"inferred_fields": [], "ambiguous_fields": ["budget.scope_known=false", "total_days为区间"], "missing_fields": ["travelers", "dates"]}
+    },
+
+    {
+      "query_id": "Q7",
+      "raw_query": "10月1日上午到遵义，10月4日晚上回遵义，10月5日上午回上海。必去景点：土城、十二背后、娄山关，设计一个方案。",
+      "travelers": {"adults": null, "children": [], "seniors": 0, "composition": "未说明", "confidence": "missing"},
+      "origin": {"location": "上海", "confidence": "inferred", "evidence": "『10月5日上午回上海』"},
+      "destination": {"base": "遵义(1-4日周边游的基地)", "confirmed": ["土城", "十二背后", "娄山关"], "suggested_regions": ["遵义周边"], "ambiguous": []},
+      "time": {
+        "total_days": {"value": 5, "flexible_range": null},
+        "dates": {"start": {"raw": "10月1日上午", "normalized": "10-01 上午", "year_unspecified": true}, "end": {"raw": "10月5日上午", "normalized": "10-05 上午", "year_unspecified": true}},
+        "pace": null
+      },
+      "schedule_anchors": [
+        {"name": "抵达遵义", "type": "other", "date": "10-01", "time_window": ["上午", null], "location": "遵义", "fixed": true, "note": "来程方式未说明"},
+        {"name": "回遵义市区", "type": "other", "date": "10-04", "time_window": [null, "晚上"], "location": "遵义", "fixed": true, "note": "周边游结束，1-4日白天为可规划段"},
+        {"name": "遵义→上海返程", "type": "other", "date": "10-05", "time_window": ["上午", null], "location": "遵义→上海", "fixed": true, "note": "返程班次待衔接(10-04晚回遵义正是为此)"}
+      ],
+      "free_windows": [
+        {"id": "seg1", "from": "10-01 中午前后", "to": "10-04 傍晚", "base_location": "遵义(向周边辐射)", "note": "约3.5天供三地分线游览"},
+        {"id": "seg2", "from": "10-04 晚", "to": null, "base_location": "遵义市区", "note": "市区晚餐/住宿收尾"}
+      ],
+      "transport": {"fixed_modes": [], "known_legs": [], "open_questions": ["1日到遵义与5日返上海的具体交通方式未说明"]},
+      "accommodation": {"fixed": null, "preference": null},
+      "mandatory_items": [
+        {"name": "土城", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": "『必去』", "content_requirements": [], "research_needed": ["土城古镇营业/游览时长、与遵义市区交通耗时"]},
+        {"name": "十二背后", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": "『必去』", "content_requirements": [], "research_needed": ["绥阳十二背后景区(洞穴/双河)游览时长、门票、预约要求"]},
+        {"name": "娄山关", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": "『必去』", "content_requirements": [], "research_needed": ["娄山关景区开放时间与游览时长"]}
+      ],
+      "route_constraints": {
+        "no_backtrack": false,
+        "nearby_priority": true,
+        "known_route_hint": "三个必去地分处遵义两个方向：土城在西南(习水/赤水河方向)，十二背后与娄山关在北面(绥阳/桐梓方向)——适合分两条线各一天或一天半，避免逐点往返",
+        "conflict_watch": ["3.5天含三个方向不同的必去点，顺路分组是方案成立的关键"]
+      },
+      "crowd_avoidance": [{"what": "国庆黄金周人流", "when": "10-01至10-04"}],
+      "preferences": {"themes": [], "styles": []},
+      "budget": {"total": null, "currency": "CNY", "scope_known": false, "level": null, "vague_terms": []},
+      "research_tasks": [
+        {"task_id": "R7-1", "type": "operator_lookup", "target": "三必去点的营业时间/预约/门票/平均游览时长", "feeds": "planner", "trigger": "必去清单"},
+        {"task_id": "R7-2", "type": "crowd_level", "target": "国庆期间遵义各景点人流预估(错峰排布参考)", "feeds": "planner", "trigger": "国庆出行"}
+      ],
+      "deliverables": ["一份完整方案"],
+      "clarification_questions": [
+        {"question": "几个人？自驾还是公共交通？", "why": "三地分散，交通方式决定分线可行性", "blocking": true}
+      ],
+      "downstream_flags": {
+        "needs_multi_plan": false,
+        "risk_flags": ["国庆出行，热门红色景区人流大，需预留排队时间"],
+        "safety_constraints": []
+      },
+      "confidence_map": {"inferred_fields": ["origin.location(上海)"], "ambiguous_fields": [], "missing_fields": ["travelers", "budget", "来程交通"]}
+    },
+
+    {
+      "query_id": "Q8",
+      "raw_query": "我想去福州玩，带着我老婆和孩子，我孩子4岁，我33岁。玩大概7天，中等消费，坐高铁，我在深圳，主要吃为主。",
+      "travelers": {"adults": 2, "children": [{"age_years": 4}], "seniors": 0, "composition": "家庭(夫妻+4岁儿童)", "confidence": "explicit"},
+      "origin": {"location": "深圳", "confidence": "explicit"},
+      "destination": {"base": "福州", "confirmed": ["福州"], "suggested_regions": [], "ambiguous": []},
+      "time": {
+        "total_days": {"value": 7, "flexible_range": null},
+        "dates": {"start": {"raw": null, "normalized": null, "year_unspecified": true}, "end": {"raw": null, "normalized": null, "year_unspecified": true}},
+        "pace": null
+      },
+      "schedule_anchors": [],
+      "free_windows": [],
+      "transport": {"fixed_modes": ["高铁"], "known_legs": [{"from": "深圳", "to": "福州", "mode": "高铁", "date": null, "time": null, "confidence": "explicit"}], "open_questions": ["4岁儿童购票/乘车注意事项"]},
+      "accommodation": {"fixed": null, "preference": null},
+      "mandatory_items": [],
+      "route_constraints": {"no_backtrack": false, "nearby_priority": true, "known_route_hint": "美食主题应以市区老城(三坊七巷/达明路等美食集聚区)为圆心顺路编排", "conflict_watch": []},
+      "crowd_avoidance": [],
+      "preferences": {"themes": [
+        {"name": "美食(吃为主)", "weight": "dominant", "confidence": "explicit"},
+        {"name": "亲子友好(随行4岁儿童)", "weight": "high", "confidence": "inferred"}
+      ], "styles": []},
+      "budget": {"total": null, "currency": "CNY", "scope_known": false, "level": "中等消费", "vague_terms": ["中等消费"]},
+      "research_tasks": [
+        {"task_id": "R8-1", "type": "avg_spend", "target": "福州人均餐饮消费水平与代表性店铺人均价", "feeds": "budget_validator", "trigger": "『中等消费』为模糊预算词 → 规则3派生调研子任务"},
+        {"task_id": "R8-2", "type": "operator_lookup", "target": "福州适合4岁儿童的餐厅与顺路亲子场所", "feeds": "planner", "trigger": "儿童随行"}
+      ],
+      "deliverables": [],
+      "clarification_questions": [
+        {"question": "具体哪7天出发？", "why": "高铁票价与餐厅预约随日期变化", "blocking": false},
+        {"question": "对住宿档次有偏好吗？", "why": "配合中等消费定档", "blocking": false}
+      ],
+      "downstream_flags": {
+        "needs_multi_plan": false,
+        "risk_flags": [],
+        "safety_constraints": ["4岁学龄前儿童：避免长时间步行与过辣/过油饮食安排，每日节奏松弛，穿插儿童休息点"]
+      },
+      "confidence_map": {"inferred_fields": ["preferences.themes[1](亲子友好为派生)"], "ambiguous_fields": ["budget.level=中等消费"], "missing_fields": ["dates", "budget.total"]}
+    },
+
+    {
+      "query_id": "Q9",
+      "raw_query": "9月25日出发，10月6日或者7日返程，从上海走。帮我制定一下旅行路线，广西，包括北海、重组这些。自由行，介于特种兵和休闲之间，要包括风景、人文，不走回头路，避开十一人潮，也提供一下大小交通的方案。",
+      "travelers": {"adults": null, "children": [], "seniors": 0, "composition": "未说明", "confidence": "missing"},
+      "origin": {"location": "上海", "confidence": "explicit"},
+      "destination": {
+        "base": null,
+        "confirmed": ["北海"],
+        "suggested_regions": ["广西"],
+        "ambiguous": [
+          {"raw": "重组", "guesses": [{"value": "崇左(德天瀑布/明仕田园方向)", "reason": "发音相近，且是与北海顺路的广西知名目的地，疑似输入法/语音误差"}, {"value": "其他广西地名", "reason": "无法完全排除"}], "action": "clarify_before_planning"}
+        ]
+      },
+      "time": {
+        "total_days": {"value": 12, "flexible_range": [12, 13]},
+        "dates": {
+          "start": {"raw": "9月25日", "normalized": "09-25", "year_unspecified": true},
+          "end": {"raw": "10月6日或7日(返程可选)", "normalized": "10-06/10-07", "year_unspecified": true}
+        },
+        "pace": "介于特种兵和休闲之间(中高强度，兼顾休整)"
+      },
+      "schedule_anchors": [],
+      "free_windows": [{"id": "seg1", "from": "09-25", "to": "10-06或10-07", "base_location": null, "note": "约12天，含10-01~10-05国庆段"}],
+      "transport": {"fixed_modes": [], "known_legs": [], "open_questions": ["大交通(上海↔广西)未指定方式", "广西境内小交通未指定"]},
+      "accommodation": {"fixed": null, "preference": null},
+      "mandatory_items": [
+        {"name": "北海", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": null, "content_requirements": [], "research_needed": []}
+      ],
+      "route_constraints": {
+        "no_backtrack": true,
+        "nearby_priority": true,
+        "known_route_hint": "不走回头路 + 北海(南端) → 需单向串联广西点位，海线(涠洲岛/北海)与边关线(崇左方向)顺序设计",
+        "conflict_watch": ["『不走回头路』与返程同点(上海往返)需在大交通上协调(如去程飞南宁、返程北海飞上海，需调研航班)", "返程日期二选一 → 触发多方案"]
+      },
+      "crowd_avoidance": [{"what": "十一人潮", "when": "10-01前后，黄金周核心段需安排低人流点位或错峰排布"}],
+      "preferences": {"themes": [
+        {"name": "风景", "weight": "high", "confidence": "explicit"},
+        {"name": "人文", "weight": "high", "confidence": "explicit"}
+      ], "styles": ["自由行", "介于特种兵和休闲之间"]},
+      "budget": {"total": null, "currency": "CNY", "scope_known": false, "level": null, "vague_terms": []},
+      "research_tasks": [
+        {"task_id": "R9-1", "type": "crowd_level", "target": "国庆期间北海/涠洲岛人流与船票紧张度", "feeds": "planner", "trigger": "避开十一人潮"},
+        {"task_id": "R9-2", "type": "transport_cost", "target": "上海↔广西大小交通方案(去程/返程异点可行性、票价)", "feeds": "transport_plan", "trigger": "『提供大小交通方案』+不走回头路"},
+        {"task_id": "R9-3", "type": "accessibility", "target": "『重组』歧义消解(倾向崇左)后的沿线顺路点位", "feeds": "planner", "trigger": "目的地歧义"}
+      ],
+      "deliverables": ["旅行路线", "大小交通方案"],
+      "clarification_questions": [
+        {"question": "『重组』是指崇左吗？", "why": "目的地歧义，影响整条路线设计", "blocking": true},
+        {"question": "返程定10月6日还是7日？(可两版方案)", "why": "影响最后一天安排与交通预订", "blocking": false}
+      ],
+      "downstream_flags": {
+        "needs_multi_plan": true,
+        "risk_flags": ["行程横跨国庆黄金周，北海/涠洲岛为热门地，船票与住宿需提前锁定调研", "10-01~10-05人潮规避是方案成立与否的关键约束"],
+        "safety_constraints": []
+      },
+      "confidence_map": {"inferred_fields": [], "ambiguous_fields": ["destination.ambiguous[重组]", "dates.end(二选一)"], "missing_fields": ["travelers", "budget"]}
+    },
+
+    {
+      "query_id": "Q10",
+      "raw_query": "请帮我规划9月28日至10月7日十天在长沙的本地人小众行程，必须包含零食王国（最好在28日至30日早上，因为需要排队）、橘子洲。我们的酒店是长沙皇圣臻品酒店五一广场桂花公园。",
+      "travelers": {"adults": null, "children": [], "seniors": 0, "composition": "未说明(『我们』≥2人)", "confidence": "inferred"},
+      "origin": {"location": null, "confidence": "missing"},
+      "destination": {"base": "长沙(单城10天深度)", "confirmed": ["零食王国", "橘子洲"], "suggested_regions": ["长沙及周边"], "ambiguous": []},
+      "time": {
+        "total_days": {"value": 10, "flexible_range": null},
+        "dates": {"start": {"raw": "9月28日", "normalized": "09-28", "year_unspecified": true}, "end": {"raw": "10月7日", "normalized": "10-07", "year_unspecified": true}},
+        "pace": null
+      },
+      "schedule_anchors": [
+        {"name": "住宿(全程)", "type": "accommodation_checkin", "date": "09-28~10-07", "time_window": null, "location": "长沙皇圣臻品酒店(五一广场·桂花公园)", "fixed": true, "note": "已订 → 全部行程以五一广场为圆心"}
+      ],
+      "free_windows": [{"id": "seg1", "from": "09-28", "to": "10-07", "base_location": "长沙·五一广场", "note": "10天单城，需按主题/片区切成多个子段"}],
+      "transport": {"fixed_modes": [], "known_legs": [], "open_questions": ["到离长沙的大交通未说明"]},
+      "accommodation": {"fixed": {"name": "长沙皇圣臻品酒店", "location_hint": "五一广场·桂花公园"}, "preference": null},
+      "mandatory_items": [
+        {"name": "零食王国", "kind": "attraction", "duration_request": null, "time_window": {"from": "09-28", "to": "09-30", "preferred_time_of_day": "早上"}, "flexibility": "soft_preferred_window", "reason_from_query": "『因为需要排队』→ 早去可减少排队", "content_requirements": [], "research_needed": ["零食王国具体地址、营业时间、排队情况(周末/工作日差异)"]},
+        {"name": "橘子洲", "kind": "attraction", "duration_request": null, "time_window": null, "flexibility": "date_flexible", "reason_from_query": "『必须包含』", "content_requirements": [], "research_needed": ["橘子洲开放时间、预约要求(节假日限流)"]}
+      ],
+      "route_constraints": {"no_backtrack": false, "nearby_priority": true, "known_route_hint": "以五一广场(地铁1/2号线枢纽)为圆心按地铁沿线片区分组编排10天", "conflict_watch": ["10天中包含整个国庆黄金周(10-01~10-07)，与『本地人小众』诉求直接冲突 → 黄金周段落需转向小众/错峰点位"]},
+      "crowd_avoidance": [{"what": "游客人潮(本地人小众诉求)", "when": "全程，尤其10-01~10-07黄金周"}, {"what": "零食王国排队", "when": "09-28~09-30，早上前往可缓解"}],
+      "preferences": {"themes": [], "styles": ["本地人视角", "小众"]},
+      "budget": {"total": null, "currency": "CNY", "scope_known": false, "level": null, "vague_terms": ["本地人小众(需调研转化为具体点位)"]},
+      "research_tasks": [
+        {"task_id": "R10-1", "type": "crowd_level", "target": "零食王国排队规律与最佳到店时段", "feeds": "planner", "trigger": "『需要排队』"},
+        {"task_id": "R10-2", "type": "photo_spots", "target": "长沙本地人常去的小众点位/街巷/馆子(非游客榜)", "feeds": "planner", "trigger": "『本地人小众』为模糊风格词 → 规则3派生调研"},
+        {"task_id": "R10-3", "type": "business_hours", "target": "橘子洲及备选小众点的预约与节假日限流规则", "feeds": "planner", "trigger": "黄金周限流风险"}
+      ],
+      "deliverables": ["十天单城行程"],
+      "clarification_questions": [
+        {"question": "几个人出行？", "why": "影响预约与餐饮安排", "blocking": false}
+      ],
+      "downstream_flags": {
+        "needs_multi_plan": false,
+        "risk_flags": ["黄金周七天与『小众』诉求冲突，需错峰编排与限流预案", "零食王国为软时间窗强制项，若28-30日早段无法排入需给出次优方案"],
+        "safety_constraints": []
+      },
+      "confidence_map": {"inferred_fields": ["travelers.composition(『我们』)"], "ambiguous_fields": [], "missing_fields": ["travelers人数", "origin", "budget", "到大交通"]}
+    }
+  ]
+}
